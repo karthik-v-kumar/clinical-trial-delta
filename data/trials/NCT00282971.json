@@ -580,6 +580,15 @@
    "lon": -8.54569
   },
   {
+   "facility": "Hospital Universitario Central de Asturias",
+   "city": "Oviedo",
+   "state": "Asturias",
+   "country": "Spain",
+   "status": null,
+   "lat": 43.36029,
+   "lon": -5.84476
+  },
+  {
    "facility": "Hospital de Bellvitge",
    "city": "L'Hospitalet de Llobregat",
    "state": "Barcelona",
@@ -605,15 +614,6 @@
    "status": null,
    "lat": 42.81687,
    "lon": -1.64323
-  },
-  {
-   "facility": "Hospital Universitario Central de Asturias",
-   "city": "Oviedo",
-   "state": "Principality of Asturias",
-   "country": "Spain",
-   "status": null,
-   "lat": 43.36029,
-   "lon": -5.84476
   },
   {
    "facility": "Karolinska US Huddinge",
@@ -671,7 +671,7 @@
   }
  ],
  "registry_url": "https://clinicaltrials.gov/study/NCT00282971",
- "content_hash": "1e56e1b30dfda657",
+ "content_hash": "f887977420562ade",
  "collections": [
   "type-2-diabetes"
  ],
@@ -700,5 +700,50 @@
   "notes": []
  },
  "in_watchlist": true,
- "history": []
+ "history": [
+  {
+   "change_id": "3de4bbe56c93fb91",
+   "type": "site_added",
+   "field": "sites",
+   "old_value": null,
+   "new_value": [
+    {
+     "facility": "Hospital Universitario Central de Asturias",
+     "city": "Oviedo",
+     "state": "Asturias",
+     "country": "Spain"
+    }
+   ],
+   "detected_date": "2026-12-02",
+   "context": {
+    "site_count_before": 64,
+    "site_count_after": 64
+   },
+   "collections": [
+    "type-2-diabetes"
+   ]
+  },
+  {
+   "change_id": "3e25a0696cc7ff9c",
+   "type": "site_removed",
+   "field": "sites",
+   "old_value": [
+    {
+     "facility": "Hospital Universitario Central de Asturias",
+     "city": "Oviedo",
+     "state": "Principality of Asturias",
+     "country": "Spain"
+    }
+   ],
+   "new_value": null,
+   "detected_date": "2026-12-02",
+   "context": {
+    "site_count_before": 64,
+    "site_count_after": 64
+   },
+   "collections": [
+    "type-2-diabetes"
+   ]
+  }
+ ]
 }

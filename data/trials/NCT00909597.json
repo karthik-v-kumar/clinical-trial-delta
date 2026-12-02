@@ -758,6 +758,15 @@
   },
   {
    "facility": null,
+   "city": "Oviedo",
+   "state": "Asturias",
+   "country": "Spain",
+   "status": null,
+   "lat": 43.36029,
+   "lon": -5.84476
+  },
+  {
+   "facility": null,
    "city": "Barcelona",
    "state": "Barcelona",
    "country": "Spain",
@@ -773,15 +782,6 @@
    "status": null,
    "lat": 42.81687,
    "lon": -1.64323
-  },
-  {
-   "facility": null,
-   "city": "Oviedo",
-   "state": "Principality of Asturias",
-   "country": "Spain",
-   "status": null,
-   "lat": 43.36029,
-   "lon": -5.84476
   },
   {
    "facility": null,
@@ -1433,7 +1433,7 @@
   }
  ],
  "registry_url": "https://clinicaltrials.gov/study/NCT00909597",
- "content_hash": "2c28ff278cc9904f",
+ "content_hash": "3321c57a68d53887",
  "collections": [
   "type-2-diabetes"
  ],
@@ -1479,5 +1479,50 @@
   "notes": []
  },
  "in_watchlist": true,
- "history": []
+ "history": [
+  {
+   "change_id": "870fd902db78555f",
+   "type": "site_added",
+   "field": "sites",
+   "old_value": null,
+   "new_value": [
+    {
+     "facility": null,
+     "city": "Oviedo",
+     "state": "Asturias",
+     "country": "Spain"
+    }
+   ],
+   "detected_date": "2026-12-02",
+   "context": {
+    "site_count_before": 147,
+    "site_count_after": 147
+   },
+   "collections": [
+    "type-2-diabetes"
+   ]
+  },
+  {
+   "change_id": "1a2d16fbce1c68d2",
+   "type": "site_removed",
+   "field": "sites",
+   "old_value": [
+    {
+     "facility": null,
+     "city": "Oviedo",
+     "state": "Principality of Asturias",
+     "country": "Spain"
+    }
+   ],
+   "new_value": null,
+   "detected_date": "2026-12-02",
+   "context": {
+    "site_count_before": 147,
+    "site_count_after": 147
+   },
+   "collections": [
+    "type-2-diabetes"
+   ]
+  }
+ ]
 }

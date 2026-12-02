@@ -1281,6 +1281,15 @@
   },
   {
    "facility": "Novartis Investigative Site",
+   "city": "Oviedo",
+   "state": "Asturias",
+   "country": "Spain",
+   "status": null,
+   "lat": 43.36029,
+   "lon": -5.84476
+  },
+  {
+   "facility": "Novartis Investigative Site",
    "city": "Sanlucar Barrameda",
    "state": "Cadiz",
    "country": "Spain",
@@ -1314,19 +1323,10 @@
    "status": null,
    "lat": null,
    "lon": null
-  },
-  {
-   "facility": "Novartis Investigative Site",
-   "city": "Oviedo",
-   "state": "Principality of Asturias",
-   "country": "Spain",
-   "status": null,
-   "lat": 43.36029,
-   "lon": -5.84476
   }
  ],
  "registry_url": "https://clinicaltrials.gov/study/NCT05192941",
- "content_hash": "2389d5f5a5b2350c",
+ "content_hash": "9270dcf9a5feac71",
  "collections": [
   "cholesterol-lipids"
  ],
@@ -1495,5 +1495,50 @@
   "notes": []
  },
  "in_watchlist": true,
- "history": []
+ "history": [
+  {
+   "change_id": "a2b954def7881318",
+   "type": "site_added",
+   "field": "sites",
+   "old_value": null,
+   "new_value": [
+    {
+     "facility": "Novartis Investigative Site",
+     "city": "Oviedo",
+     "state": "Asturias",
+     "country": "Spain"
+    }
+   ],
+   "detected_date": "2026-12-02",
+   "context": {
+    "site_count_before": 136,
+    "site_count_after": 136
+   },
+   "collections": [
+    "cholesterol-lipids"
+   ]
+  },
+  {
+   "change_id": "e9a34a567687c361",
+   "type": "site_removed",
+   "field": "sites",
+   "old_value": [
+    {
+     "facility": "Novartis Investigative Site",
+     "city": "Oviedo",
+     "state": "Principality of Asturias",
+     "country": "Spain"
+    }
+   ],
+   "new_value": null,
+   "detected_date": "2026-12-02",
+   "context": {
+    "site_count_before": 136,
+    "site_count_after": 136
+   },
+   "collections": [
+    "cholesterol-lipids"
+   ]
+  }
+ ]
 }

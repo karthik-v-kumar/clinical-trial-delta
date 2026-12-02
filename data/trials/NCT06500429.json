@@ -38,9 +38,9 @@
   "type": "ACTUAL"
  },
  "first_posted": "2024-07-15",
- "last_update_posted": "2025-09-04",
- "results_first_posted": null,
- "has_results": false,
+ "last_update_posted": "2026-12-02",
+ "results_first_posted": "2026-12-02",
+ "has_results": true,
  "lead_sponsor": {
   "name": "Neurogastrx, Inc.",
   "class": "INDUSTRY"
@@ -89,11 +89,11 @@
  ],
  "primary_outcomes": [
   {
-   "measure": "Duration of GI-related adverse events",
-   "time_frame": "96 hours following GLP-1 agonist injection"
+   "measure": "Participants With GI-related Adverse Events Following GLP-1 Agonist Injection",
+   "time_frame": "up to 96 hours following GLP-1 agonist injection"
   },
   {
-   "measure": "Severity of GI-related adverse events",
+   "measure": "Participants With Moderate to Severe GI-related Adverse Events Following GLP-1 Agonist Injection",
    "time_frame": "96 hours following GLP-1 agonist injection"
   }
  ],
@@ -120,7 +120,7 @@
   }
  ],
  "registry_url": "https://clinicaltrials.gov/study/NCT06500429",
- "content_hash": "c70bb81307a27886",
+ "content_hash": "34117cd7bb4fedd3",
  "collections": [
   "glp1-obesity"
  ],
@@ -155,5 +155,37 @@
   "notes": []
  },
  "in_watchlist": true,
- "history": []
+ "history": [
+  {
+   "change_id": "5365894fc7a1ae38",
+   "type": "endpoint_change",
+   "field": "primary_outcomes",
+   "old_value": [
+    "Duration of GI-related adverse events",
+    "Severity of GI-related adverse events"
+   ],
+   "new_value": [
+    "Participants With GI-related Adverse Events Following GLP-1 Agonist Injection",
+    "Participants With Moderate to Severe GI-related Adverse Events Following GLP-1 Agonist Injection"
+   ],
+   "detected_date": "2026-12-02",
+   "collections": [
+    "glp1-obesity"
+   ]
+  },
+  {
+   "change_id": "3b6cb95942a2afec",
+   "type": "results_posted",
+   "field": "has_results",
+   "old_value": false,
+   "new_value": true,
+   "detected_date": "2026-12-02",
+   "context": {
+    "results_first_posted": "2026-12-02"
+   },
+   "collections": [
+    "glp1-obesity"
+   ]
+  }
+ ]
 }

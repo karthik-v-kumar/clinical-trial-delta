@@ -761,6 +761,15 @@
   },
   {
    "facility": "Kailera Clinical Site",
+   "city": "Oviedo",
+   "state": "Asturias",
+   "country": "Spain",
+   "status": null,
+   "lat": 43.36029,
+   "lon": -5.84476
+  },
+  {
+   "facility": "Kailera Clinical Site",
    "city": "Villamartín",
    "state": "Cadiz",
    "country": "Spain",
@@ -776,15 +785,6 @@
    "status": null,
    "lat": 41.38879,
    "lon": 2.15899
-  },
-  {
-   "facility": "Kailera Clinical Site",
-   "city": "Oviedo",
-   "state": "Principality of Asturias",
-   "country": "Spain",
-   "status": null,
-   "lat": 43.36029,
-   "lon": -5.84476
   },
   {
    "facility": "Kailera Clinical Site",
@@ -1112,7 +1112,7 @@
   }
  ],
  "registry_url": "https://clinicaltrials.gov/study/NCT07284875",
- "content_hash": "8146d109b942801f",
+ "content_hash": "e9f9dd44ffc0984e",
  "collections": [
   "glp1-obesity"
  ],
@@ -1173,5 +1173,50 @@
   ]
  },
  "in_watchlist": true,
- "history": []
+ "history": [
+  {
+   "change_id": "467e51ca99c0813f",
+   "type": "site_added",
+   "field": "sites",
+   "old_value": null,
+   "new_value": [
+    {
+     "facility": "Kailera Clinical Site",
+     "city": "Oviedo",
+     "state": "Asturias",
+     "country": "Spain"
+    }
+   ],
+   "detected_date": "2026-12-02",
+   "context": {
+    "site_count_before": 110,
+    "site_count_after": 110
+   },
+   "collections": [
+    "glp1-obesity"
+   ]
+  },
+  {
+   "change_id": "33b98c7ceed04fe1",
+   "type": "site_removed",
+   "field": "sites",
+   "old_value": [
+    {
+     "facility": "Kailera Clinical Site",
+     "city": "Oviedo",
+     "state": "Principality of Asturias",
+     "country": "Spain"
+    }
+   ],
+   "new_value": null,
+   "detected_date": "2026-12-02",
+   "context": {
+    "site_count_before": 110,
+    "site_count_after": 110
+   },
+   "collections": [
+    "glp1-obesity"
+   ]
+  }
+ ]
 }

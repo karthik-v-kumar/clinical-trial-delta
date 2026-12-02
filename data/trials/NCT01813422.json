@@ -1453,6 +1453,15 @@
   },
   {
    "facility": "Research Site",
+   "city": "Gijón",
+   "state": "Asturias",
+   "country": "Spain",
+   "status": null,
+   "lat": 43.53573,
+   "lon": -5.66152
+  },
+  {
+   "facility": "Research Site",
    "city": "Barcelona",
    "state": "Catalonia",
    "country": "Spain",
@@ -1477,15 +1486,6 @@
    "status": null,
    "lat": 42.88052,
    "lon": -8.54569
-  },
-  {
-   "facility": "Research Site",
-   "city": "Gijón",
-   "state": "Principality of Asturias",
-   "country": "Spain",
-   "status": null,
-   "lat": 43.53573,
-   "lon": -5.66152
   },
   {
    "facility": "Research Site",
@@ -2137,7 +2137,7 @@
   }
  ],
  "registry_url": "https://clinicaltrials.gov/study/NCT01813422",
- "content_hash": "b2e603b9d3a2d80c",
+ "content_hash": "fbac57e10cfd61e1",
  "collections": [
   "cholesterol-lipids"
  ],
@@ -2202,5 +2202,50 @@
   "notes": []
  },
  "in_watchlist": true,
- "history": []
+ "history": [
+  {
+   "change_id": "88f9e2c5f49c7218",
+   "type": "site_added",
+   "field": "sites",
+   "old_value": null,
+   "new_value": [
+    {
+     "facility": "Research Site",
+     "city": "Gijón",
+     "state": "Asturias",
+     "country": "Spain"
+    }
+   ],
+   "detected_date": "2026-12-02",
+   "context": {
+    "site_count_before": 226,
+    "site_count_after": 226
+   },
+   "collections": [
+    "cholesterol-lipids"
+   ]
+  },
+  {
+   "change_id": "b85dc74fa8c4e939",
+   "type": "site_removed",
+   "field": "sites",
+   "old_value": [
+    {
+     "facility": "Research Site",
+     "city": "Gijón",
+     "state": "Principality of Asturias",
+     "country": "Spain"
+    }
+   ],
+   "new_value": null,
+   "detected_date": "2026-12-02",
+   "context": {
+    "site_count_before": 226,
+    "site_count_after": 226
+   },
+   "collections": [
+    "cholesterol-lipids"
+   ]
+  }
+ ]
 }

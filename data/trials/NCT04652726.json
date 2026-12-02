@@ -487,6 +487,15 @@
    "lon": -4.42034
   },
   {
+   "facility": "Hospital Central de Asturias",
+   "city": "Oviedo",
+   "state": "Asturias",
+   "country": "Spain",
+   "status": null,
+   "lat": 43.36029,
+   "lon": -5.84476
+  },
+  {
    "facility": "Novartis Investigative Site",
    "city": "Pamplona",
    "state": "Navarre",
@@ -494,15 +503,6 @@
    "status": null,
    "lat": 42.81687,
    "lon": -1.64323
-  },
-  {
-   "facility": "Hospital Central de Asturias",
-   "city": "Oviedo",
-   "state": "Principality of Asturias",
-   "country": "Spain",
-   "status": null,
-   "lat": 43.36029,
-   "lon": -5.84476
   },
   {
    "facility": "Novartis Investigative Site",
@@ -632,7 +632,7 @@
   }
  ],
  "registry_url": "https://clinicaltrials.gov/study/NCT04652726",
- "content_hash": "68516fbe3f21d02f",
+ "content_hash": "787b13b6f603ef3c",
  "collections": [
   "cholesterol-lipids"
  ],
@@ -679,5 +679,50 @@
   "notes": []
  },
  "in_watchlist": true,
- "history": []
+ "history": [
+  {
+   "change_id": "62e8f380a56ff11b",
+   "type": "site_added",
+   "field": "sites",
+   "old_value": null,
+   "new_value": [
+    {
+     "facility": "Hospital Central de Asturias",
+     "city": "Oviedo",
+     "state": "Asturias",
+     "country": "Spain"
+    }
+   ],
+   "detected_date": "2026-12-02",
+   "context": {
+    "site_count_before": 59,
+    "site_count_after": 59
+   },
+   "collections": [
+    "cholesterol-lipids"
+   ]
+  },
+  {
+   "change_id": "99f316d33236f1ab",
+   "type": "site_removed",
+   "field": "sites",
+   "old_value": [
+    {
+     "facility": "Hospital Central de Asturias",
+     "city": "Oviedo",
+     "state": "Principality of Asturias",
+     "country": "Spain"
+    }
+   ],
+   "new_value": null,
+   "detected_date": "2026-12-02",
+   "context": {
+    "site_count_before": 59,
+    "site_count_after": 59
+   },
+   "collections": [
+    "cholesterol-lipids"
+   ]
+  }
+ ]
 }

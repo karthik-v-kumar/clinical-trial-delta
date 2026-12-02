@@ -205,6 +205,15 @@
   },
   {
    "facility": "Pfizer Investigational Site",
+   "city": "Oviedo",
+   "state": "Asturias",
+   "country": "Spain",
+   "status": null,
+   "lat": 43.36029,
+   "lon": -5.84476
+  },
+  {
+   "facility": "Pfizer Investigational Site",
    "city": "Barcelona",
    "state": "Barcelona",
    "country": "Spain",
@@ -238,15 +247,6 @@
    "status": null,
    "lat": 42.23282,
    "lon": -8.72264
-  },
-  {
-   "facility": "Pfizer Investigational Site",
-   "city": "Oviedo",
-   "state": "Principality of Asturias",
-   "country": "Spain",
-   "status": null,
-   "lat": 43.36029,
-   "lon": -5.84476
   },
   {
    "facility": "Pfizer Investigational Site",
@@ -1393,7 +1393,7 @@
   }
  ],
  "registry_url": "https://clinicaltrials.gov/study/NCT00134173",
- "content_hash": "d280d7c98a4b64a2",
+ "content_hash": "d3d79e43c3db24ee",
  "collections": [
   "cholesterol-lipids"
  ],
@@ -1425,5 +1425,50 @@
   "notes": []
  },
  "in_watchlist": true,
- "history": []
+ "history": [
+  {
+   "change_id": "1749404ee8653e98",
+   "type": "site_added",
+   "field": "sites",
+   "old_value": null,
+   "new_value": [
+    {
+     "facility": "Pfizer Investigational Site",
+     "city": "Oviedo",
+     "state": "Asturias",
+     "country": "Spain"
+    }
+   ],
+   "detected_date": "2026-12-02",
+   "context": {
+    "site_count_before": 146,
+    "site_count_after": 146
+   },
+   "collections": [
+    "cholesterol-lipids"
+   ]
+  },
+  {
+   "change_id": "79f3b3618112800e",
+   "type": "site_removed",
+   "field": "sites",
+   "old_value": [
+    {
+     "facility": "Pfizer Investigational Site",
+     "city": "Oviedo",
+     "state": "Principality of Asturias",
+     "country": "Spain"
+    }
+   ],
+   "new_value": null,
+   "detected_date": "2026-12-02",
+   "context": {
+    "site_count_before": 146,
+    "site_count_after": 146
+   },
+   "collections": [
+    "cholesterol-lipids"
+   ]
+  }
+ ]
 }
