@@ -1,23 +1,27 @@
 {
   "schema_version": 1,
   "app": "Clinical Trial Delta",
-  "snapshot_date": "2026-12-13",
+  "snapshot_date": "2026-12-15",
   "tracking_since": "2026-11-09",
-  "generated_at": "2026-12-13T23:11:33-08:00",
+  "generated_at": "2026-12-15T05:29:55-08:00",
   "run": {
     "mode": "daily",
-    "started_at": "2026-12-13T23:11:07-08:00",
-    "finished_at": "2026-12-13T23:11:33-08:00",
-    "compared_against": "2026-12-12",
+    "started_at": "2026-12-15T05:29:32-08:00",
+    "finished_at": "2026-12-15T05:29:55-08:00",
+    "compared_against": "2026-12-13",
     "baseline": false,
     "partial": false,
     "failed_queries": {},
     "records_kept_from_previous": [],
     "records_skipped": [],
-    "events_detected": 0,
-    "records_changed": 0,
+    "events_detected": 61,
+    "records_changed": 36,
     "rebaselined_collections": [],
-    "left_watchlist": {},
+    "left_watchlist": {
+      "type-2-diabetes": [
+        "NCT06593314"
+      ]
+    },
     "api_requests": 13,
     "warnings": []
   },
@@ -25,12 +29,12 @@
     "name": "ClinicalTrials.gov API v2",
     "url": "https://clinicaltrials.gov/api/v2",
     "api_version": "2.0.5",
-    "data_timestamp": "2026-12-11T10:00:07"
+    "data_timestamp": "2026-12-15T10:00:05"
   },
   "totals": {
-    "trials": 6248,
-    "events_all_time": 714,
-    "changes_all_time": 653
+    "trials": 6252,
+    "events_all_time": 775,
+    "changes_all_time": 705
   },
   "recent_window_days": 7,
   "collections": [
@@ -40,9 +44,9 @@
       "why_it_matters": "GLP-1 medicines such as semaglutide and tirzepatide changed how obesity is treated, and the next wave of these drugs is in trials now.",
       "accent": "#0B8FA8",
       "partial": false,
-      "trial_count": 1125,
-      "recruiting_count": 249,
-      "changes_recent": 94
+      "trial_count": 1129,
+      "recruiting_count": 261,
+      "changes_recent": 102
     },
     {
       "id": "type-2-diabetes",
@@ -50,9 +54,9 @@
       "why_it_matters": "South Asians develop type 2 diabetes earlier and at lower body weights than other groups — this collection exists for the family as much as the portfolio.",
       "accent": "#D65F21",
       "partial": false,
-      "trial_count": 4204,
-      "recruiting_count": 193,
-      "changes_recent": 44
+      "trial_count": 4205,
+      "recruiting_count": 196,
+      "changes_recent": 36
     },
     {
       "id": "cholesterol-lipids",
@@ -61,8 +65,8 @@
       "accent": "#7A5AE0",
       "partial": false,
       "trial_count": 1087,
-      "recruiting_count": 53,
-      "changes_recent": 6
+      "recruiting_count": 52,
+      "changes_recent": 11
     }
   ],
   "queries": [
@@ -70,8 +74,8 @@
       "id": "glp1-obesity-drugs",
       "collection": "glp1-obesity",
       "label": "Obesity or overweight, testing a GLP-1 medicine",
-      "matched": 917,
-      "registry_count": 917,
+      "matched": 921,
+      "registry_count": 921,
       "failed": false,
       "web_url": "https://clinicaltrials.gov/search?cond=Obesity%20OR%20Overweight&intr=semaglutide%20OR%20tirzepatide%20OR%20retatrutide%20OR%20orforglipron%20OR%20%22GLP-1%22%20OR%20%22glucagon-like%20peptide-1%22%20OR%20%22GLP-1%20receptor%20agonist%22%20OR%20liraglutide%20OR%20dulaglutide%20OR%20exenatide%20OR%20lixisenatide%20OR%20albiglutide&aggFilters=studyType%3Aint"
     },
@@ -97,8 +101,8 @@
       "id": "t2d-sponsors",
       "collection": "type-2-diabetes",
       "label": "Type 2 diabetes, run by a sponsor of note",
-      "matched": 1250,
-      "registry_count": 1250,
+      "matched": 1251,
+      "registry_count": 1251,
       "failed": false,
       "web_url": "https://clinicaltrials.gov/search?cond=%22Diabetes%20Mellitus%2C%20Type%202%22&spons=%22Novo%20Nordisk%22%20OR%20%22Eli%20Lilly%22%20OR%20%22Boehringer%20Ingelheim%22%20OR%20AstraZeneca&aggFilters=studyType%3Aint"
     },
