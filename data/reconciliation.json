@@ -1,10 +1,10 @@
 {
-  "checked_at": "2026-12-16T00:20:51-08:00",
+  "checked_at": "2026-12-16T15:44:49-08:00",
   "snapshot_date": "2026-12-16",
   "snapshot_data_timestamp": "2026-12-15T10:00:05",
-  "registry_data_timestamp_now": "2026-12-15T10:00:05",
-  "registry_refreshed_since_snapshot": false,
-  "verdict": "all counts match",
+  "registry_data_timestamp_now": "2026-12-16T10:00:05",
+  "registry_refreshed_since_snapshot": true,
+  "verdict": "2 count(s) differ; the registry was refreshed since the snapshot (2026-12-15T10:00:05 -> 2026-12-16T10:00:05), which explains differences until the next daily run",
   "unexplained_mismatch": false,
   "queries": [
     {
@@ -13,11 +13,11 @@
       "label": "Obesity or overweight, testing a GLP-1 medicine",
       "pipeline": 921,
       "api_at_fetch": 921,
-      "api_now": 921,
+      "api_now": 922,
       "web_now": null,
       "web_error": "HTTP 403 for https://clinicaltrials.gov/api/int/studies?cond=Obesity+OR+Overweight&intr=semaglutide+OR+tirzepatide+OR+retatrutide+OR+orforglipron+OR+%22GLP-1%22+OR+%22glucagon-like+peptide-1%22+OR+%22",
       "delta_vs_web": null,
-      "match": true,
+      "match": false,
       "web_url": "https://clinicaltrials.gov/search?cond=Obesity%20OR%20Overweight&intr=semaglutide%20OR%20tirzepatide%20OR%20retatrutide%20OR%20orforglipron%20OR%20%22GLP-1%22%20OR%20%22glucagon-like%20peptide-1%22%20OR%20%22GLP-1%20receptor%20agonist%22%20OR%20liraglutide%20OR%20dulaglutide%20OR%20exenatide%20OR%20lixisenatide%20OR%20albiglutide&aggFilters=studyType%3Aint"
     },
     {
@@ -39,11 +39,11 @@
       "label": "Type 2 diabetes, testing metformin, insulin, an SGLT2 or a DPP-4 medicine",
       "pipeline": 3747,
       "api_at_fetch": 3747,
-      "api_now": 3747,
+      "api_now": 3748,
       "web_now": null,
       "web_error": "HTTP 403 for https://clinicaltrials.gov/api/int/studies?cond=%22Diabetes+Mellitus%2C+Type+2%22&intr=metformin+OR+insulin+OR+empagliflozin+OR+dapagliflozin+OR+canagliflozin+OR+ertugliflozin+OR+SGLT2+OR",
       "delta_vs_web": null,
-      "match": true,
+      "match": false,
       "web_url": "https://clinicaltrials.gov/search?cond=%22Diabetes%20Mellitus%2C%20Type%202%22&intr=metformin%20OR%20insulin%20OR%20empagliflozin%20OR%20dapagliflozin%20OR%20canagliflozin%20OR%20ertugliflozin%20OR%20SGLT2%20OR%20%22SGLT-2%22%20OR%20%22SGLT2%20inhibitor%22%20OR%20%22sodium-glucose%20cotransporter%202%22%20OR%20sitagliptin%20OR%20saxagliptin%20OR%20linagliptin%20OR%20alogliptin%20OR%20vildagliptin%20OR%20%22DPP-4%22%20OR%20DPP4%20OR%20%22DPP-4%20inhibitor%22%20OR%20%22dipeptidyl%20peptidase-4%22&aggFilters=studyType%3Aint"
     },
     {
