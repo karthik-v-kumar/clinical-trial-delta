@@ -1,21 +1,21 @@
 {
   "schema_version": 1,
   "app": "Clinical Trial Delta",
-  "snapshot_date": "2026-12-16",
+  "snapshot_date": "2026-12-17",
   "tracking_since": "2026-11-09",
-  "generated_at": "2026-12-16T00:10:13-08:00",
+  "generated_at": "2026-12-17T13:30:00-08:00",
   "run": {
     "mode": "daily",
-    "started_at": "2026-12-16T00:09:49-08:00",
-    "finished_at": "2026-12-16T00:10:13-08:00",
-    "compared_against": "2026-12-15",
+    "started_at": "2026-12-17T13:29:39-08:00",
+    "finished_at": "2026-12-17T13:30:00-08:00",
+    "compared_against": "2026-12-16",
     "baseline": false,
     "partial": false,
     "failed_queries": {},
     "records_kept_from_previous": [],
     "records_skipped": [],
-    "events_detected": 0,
-    "records_changed": 0,
+    "events_detected": 39,
+    "records_changed": 25,
     "rebaselined_collections": [],
     "left_watchlist": {},
     "api_requests": 13,
@@ -25,12 +25,12 @@
     "name": "ClinicalTrials.gov API v2",
     "url": "https://clinicaltrials.gov/api/v2",
     "api_version": "2.0.5",
-    "data_timestamp": "2026-12-15T10:00:05"
+    "data_timestamp": "2026-12-17T10:00:07"
   },
   "totals": {
-    "trials": 6252,
-    "events_all_time": 775,
-    "changes_all_time": 705
+    "trials": 6256,
+    "events_all_time": 814,
+    "changes_all_time": 744
   },
   "recent_window_days": 7,
   "collections": [
@@ -40,9 +40,9 @@
       "why_it_matters": "GLP-1 medicines such as semaglutide and tirzepatide changed how obesity is treated, and the next wave of these drugs is in trials now.",
       "accent": "#0B8FA8",
       "partial": false,
-      "trial_count": 1129,
-      "recruiting_count": 261,
-      "changes_recent": 74
+      "trial_count": 1132,
+      "recruiting_count": 260,
+      "changes_recent": 100
     },
     {
       "id": "type-2-diabetes",
@@ -50,9 +50,9 @@
       "why_it_matters": "South Asians develop type 2 diabetes earlier and at lower body weights than other groups — this collection exists for the family as much as the portfolio.",
       "accent": "#D65F21",
       "partial": false,
-      "trial_count": 4205,
+      "trial_count": 4206,
       "recruiting_count": 196,
-      "changes_recent": 25
+      "changes_recent": 35
     },
     {
       "id": "cholesterol-lipids",
@@ -62,7 +62,7 @@
       "partial": false,
       "trial_count": 1087,
       "recruiting_count": 52,
-      "changes_recent": 8
+      "changes_recent": 11
     }
   ],
   "queries": [
@@ -70,8 +70,8 @@
       "id": "glp1-obesity-drugs",
       "collection": "glp1-obesity",
       "label": "Obesity or overweight, testing a GLP-1 medicine",
-      "matched": 921,
-      "registry_count": 921,
+      "matched": 923,
+      "registry_count": 923,
       "failed": false,
       "web_url": "https://clinicaltrials.gov/search?cond=Obesity%20OR%20Overweight&intr=semaglutide%20OR%20tirzepatide%20OR%20retatrutide%20OR%20orforglipron%20OR%20%22GLP-1%22%20OR%20%22glucagon-like%20peptide-1%22%20OR%20%22GLP-1%20receptor%20agonist%22%20OR%20liraglutide%20OR%20dulaglutide%20OR%20exenatide%20OR%20lixisenatide%20OR%20albiglutide&aggFilters=studyType%3Aint"
     },
@@ -79,8 +79,8 @@
       "id": "glp1-obesity-sponsors",
       "collection": "glp1-obesity",
       "label": "Obesity or overweight, run by a sponsor of note",
-      "matched": 454,
-      "registry_count": 454,
+      "matched": 455,
+      "registry_count": 455,
       "failed": false,
       "web_url": "https://clinicaltrials.gov/search?cond=Obesity%20OR%20Overweight&spons=%22Novo%20Nordisk%22%20OR%20%22Eli%20Lilly%22%20OR%20Amgen%20OR%20Viking%20OR%20Roche&aggFilters=studyType%3Aint"
     },
@@ -88,8 +88,8 @@
       "id": "t2d-drugs",
       "collection": "type-2-diabetes",
       "label": "Type 2 diabetes, testing metformin, insulin, an SGLT2 or a DPP-4 medicine",
-      "matched": 3747,
-      "registry_count": 3747,
+      "matched": 3748,
+      "registry_count": 3748,
       "failed": false,
       "web_url": "https://clinicaltrials.gov/search?cond=%22Diabetes%20Mellitus%2C%20Type%202%22&intr=metformin%20OR%20insulin%20OR%20empagliflozin%20OR%20dapagliflozin%20OR%20canagliflozin%20OR%20ertugliflozin%20OR%20SGLT2%20OR%20%22SGLT-2%22%20OR%20%22SGLT2%20inhibitor%22%20OR%20%22sodium-glucose%20cotransporter%202%22%20OR%20sitagliptin%20OR%20saxagliptin%20OR%20linagliptin%20OR%20alogliptin%20OR%20vildagliptin%20OR%20%22DPP-4%22%20OR%20DPP4%20OR%20%22DPP-4%20inhibitor%22%20OR%20%22dipeptidyl%20peptidase-4%22&aggFilters=studyType%3Aint"
     },
