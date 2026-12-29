@@ -22,23 +22,23 @@
   ]
  },
  "enrollment": {
-  "count": 800,
-  "type": "ESTIMATED"
+  "count": 863,
+  "type": "ACTUAL"
  },
  "start_date": {
   "date": "2024-11-01",
   "type": "ACTUAL"
  },
  "primary_completion_date": {
-  "date": "2026-11",
-  "type": "ESTIMATED"
+  "date": "2026-11-13",
+  "type": "ACTUAL"
  },
  "completion_date": {
-  "date": "2026-12",
+  "date": "2027-09",
   "type": "ESTIMATED"
  },
  "first_posted": "2024-10-28",
- "last_update_posted": "2026-07-20",
+ "last_update_posted": "2026-12-28",
  "results_first_posted": null,
  "has_results": false,
  "lead_sponsor": {
@@ -101,15 +101,6 @@
  },
  "sites": [
   {
-   "facility": "Centro de Investigaciones Metabólicas (CINME)",
-   "city": "Buenos Aires",
-   "state": null,
-   "country": "Argentina",
-   "status": null,
-   "lat": -34.61315,
-   "lon": -58.37723
-  },
-  {
    "facility": "DIM Clínica Privada",
    "city": "Ramos Mejía",
    "state": "Buenos Aires",
@@ -117,6 +108,15 @@
    "status": null,
    "lat": -34.6551,
    "lon": -58.55318
+  },
+  {
+   "facility": "Centro de Investigaciones Metabólicas (CINME)",
+   "city": "Buenos Aires",
+   "state": "Buenos Aires F.D.",
+   "country": "Argentina",
+   "status": null,
+   "lat": -34.61315,
+   "lon": -58.37723
   },
   {
    "facility": "Centro Medico Dra. Laura Maffei- Investigacion Clinica Aplicada",
@@ -146,9 +146,18 @@
    "lon": -58.37723
   },
   {
+   "facility": "Gemeinschaftspraxis Prof. Dr. med. Stephan Jacob, Dr. med. Frohmut Jacob",
+   "city": "Villingen-Schwenningen",
+   "state": "Baden-Wurttemberg",
+   "country": "Germany",
+   "status": null,
+   "lat": 48.06226,
+   "lon": 8.49358
+  },
+  {
    "facility": "Diabetes Zentrum Wilhelmsburg",
    "city": "Hamburg",
-   "state": null,
+   "state": "Free and Hanseatic City of Hamburg",
    "country": "Germany",
    "status": null,
    "lat": 53.55073,
@@ -157,20 +166,11 @@
   {
    "facility": "Diabeteszentrum Hamburg West",
    "city": "Hamburg",
-   "state": null,
+   "state": "Free and Hanseatic City of Hamburg",
    "country": "Germany",
    "status": null,
    "lat": 53.55073,
    "lon": 9.99302
-  },
-  {
-   "facility": "Gemeinschaftspraxis Prof. Dr. med. Stephan Jacob, Dr. med. Frohmut Jacob",
-   "city": "Villingen-Schwenningen",
-   "state": "Baden-Wurttemberg",
-   "country": "Germany",
-   "status": null,
-   "lat": 48.06226,
-   "lon": 8.49358
   },
   {
    "facility": "Diabetologische Schwerpunktpraxis Dr. Staudenmeyer & Dr. Schiwietz",
@@ -687,7 +687,7 @@
   }
  ],
  "registry_url": "https://clinicaltrials.gov/study/NCT06662383",
- "content_hash": "747d083a7ab87756",
+ "content_hash": "eff1aa633087fcbc",
  "collections": [
   "glp1-obesity"
  ],
@@ -741,5 +741,125 @@
   "notes": []
  },
  "in_watchlist": true,
- "history": []
+ "history": [
+  {
+   "change_id": "458960d0da1d83c0",
+   "type": "enrollment_change",
+   "field": "enrollment",
+   "old_value": {
+    "count": 800,
+    "type": "ESTIMATED"
+   },
+   "new_value": {
+    "count": 863,
+    "type": "ACTUAL"
+   },
+   "detected_date": "2026-12-28",
+   "collections": [
+    "glp1-obesity"
+   ]
+  },
+  {
+   "change_id": "27dd0c694beb21de",
+   "type": "site_added",
+   "field": "sites",
+   "old_value": null,
+   "new_value": [
+    {
+     "facility": "Centro de Investigaciones Metabólicas (CINME)",
+     "city": "Buenos Aires",
+     "state": "Buenos Aires F.D.",
+     "country": "Argentina"
+    },
+    {
+     "facility": "Diabetes Zentrum Wilhelmsburg",
+     "city": "Hamburg",
+     "state": "Free and Hanseatic City of Hamburg",
+     "country": "Germany"
+    },
+    {
+     "facility": "Diabeteszentrum Hamburg West",
+     "city": "Hamburg",
+     "state": "Free and Hanseatic City of Hamburg",
+     "country": "Germany"
+    }
+   ],
+   "detected_date": "2026-12-28",
+   "context": {
+    "site_count_before": 65,
+    "site_count_after": 65
+   },
+   "collections": [
+    "glp1-obesity"
+   ]
+  },
+  {
+   "change_id": "465577d5ed940cbb",
+   "type": "site_removed",
+   "field": "sites",
+   "old_value": [
+    {
+     "facility": "Centro de Investigaciones Metabólicas (CINME)",
+     "city": "Buenos Aires",
+     "state": null,
+     "country": "Argentina"
+    },
+    {
+     "facility": "Diabetes Zentrum Wilhelmsburg",
+     "city": "Hamburg",
+     "state": null,
+     "country": "Germany"
+    },
+    {
+     "facility": "Diabeteszentrum Hamburg West",
+     "city": "Hamburg",
+     "state": null,
+     "country": "Germany"
+    }
+   ],
+   "new_value": null,
+   "detected_date": "2026-12-28",
+   "context": {
+    "site_count_before": 65,
+    "site_count_after": 65
+   },
+   "collections": [
+    "glp1-obesity"
+   ]
+  },
+  {
+   "change_id": "35a79b617cee962a",
+   "type": "date_change",
+   "field": "completion_date",
+   "old_value": {
+    "date": "2026-12",
+    "type": "ESTIMATED"
+   },
+   "new_value": {
+    "date": "2027-09",
+    "type": "ESTIMATED"
+   },
+   "detected_date": "2026-12-28",
+   "collections": [
+    "glp1-obesity"
+   ]
+  },
+  {
+   "change_id": "91491183f39818b1",
+   "type": "date_change",
+   "field": "primary_completion_date",
+   "old_value": {
+    "date": "2026-11",
+    "type": "ESTIMATED"
+   },
+   "new_value": {
+    "date": "2026-11-13",
+    "type": "ACTUAL"
+   },
+   "detected_date": "2026-12-28",
+   "collections": [
+    "glp1-obesity"
+   ]
+  }
+ ]
 }

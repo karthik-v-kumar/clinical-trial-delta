@@ -40,9 +40,9 @@
   "type": "ACTUAL"
  },
  "first_posted": "2023-10-04",
- "last_update_posted": "2026-03-12",
- "results_first_posted": null,
- "has_results": false,
+ "last_update_posted": "2026-12-28",
+ "results_first_posted": "2026-12-28",
+ "has_results": true,
  "lead_sponsor": {
   "name": "Boehringer Ingelheim",
   "class": "INDUSTRY"
@@ -54,7 +54,7 @@
  "interventions": [
   {
    "type": "COMBINATION_PRODUCT",
-   "name": "survodutide",
+   "name": "Survodutide",
    "other_names": [
     "BI 456906"
    ]
@@ -70,18 +70,18 @@
    "label": "Survodutide 3.6 mg",
    "type": "EXPERIMENTAL",
    "intervention_names": [
-    "Combination Product: survodutide"
+    "Combination Product: Survodutide"
    ]
   },
   {
    "label": "Survodutide 6.0 mg",
    "type": "EXPERIMENTAL",
    "intervention_names": [
-    "Combination Product: survodutide"
+    "Combination Product: Survodutide"
    ]
   },
   {
-   "label": "Placebo",
+   "label": "Placebo matching survodutide",
    "type": "PLACEBO_COMPARATOR",
    "intervention_names": [
     "Combination Product: Placebo"
@@ -90,12 +90,20 @@
  ],
  "primary_outcomes": [
   {
-   "measure": "Percentage change in body weight from baseline to Week 76",
-   "time_frame": "Baseline and at Week 76"
+   "measure": "Treatment-Regimen Estimand: Percentage Change in Body Weight From Baseline to Week 76 (%)",
+   "time_frame": "Imputations based on observations at Week 4, 8, 12, 16, 20, 24, 36, 48, 60, 72, and 76. Change from baseline is calculated for Week 76."
   },
   {
-   "measure": "Achievement of body weight reduction ≥5% (yes/no) from baseline to Week 76",
-   "time_frame": "Baseline and at Week 76"
+   "measure": "Efficacy Estimand: Percentage Change in Body Weight From Baseline to Week 76 (%)",
+   "time_frame": "The MMRM model is a longitudinal analysis, and it incorporated measurements from baseline and Week 4, 8, 12, 16, 20, 24, 36, 48, 60, 72, and 76. The data represent the adjusted mean change from baseline at Week 76."
+  },
+  {
+   "measure": "Treatment-Regimen Estimand: Achievement of Body Weight Reduction >= 5% (Yes/no) From Baseline to Week 76",
+   "time_frame": "Imputations based on observations at Week 4, 8, 12, 16, 20, 24, 36, 48, 60, 72, and 76. Change from baseline is calculated for Week 76."
+  },
+  {
+   "measure": "Efficacy Estimand: Achievement of Body Weight Reduction >= 5% (Yes/no) From Baseline to Week 76",
+   "time_frame": "Imputations based on observations at Week 4, 8, 12, 16, 20, 24, 36, 48, 60, 72, and 76. Change from baseline is calculated for Week 76."
   }
  ],
  "brief_summary": "This study is open to adults who are at least 18 years old and have\n\n* a body mass index (BMI) of 30 kg/m² or more, or\n* a BMI of 27 kg/m² or more and at least one health problem related to their weight.\n\nPeople with type 2 diabetes cannot take part in this study. Only people who have previously not managed to lose weight by changing their diet can participate.\n\nThe purpose of this study is to find out whether a medicine called survodutide (BI 456906) helps people living with overweight or obesity to lose weight. Participants are divided into 3 groups by chance, like drawing names from a hat. 2 groups get different doses of survodutide and 1 group gets placebo. Placebo looks like survodutide but does not contain any medicine. Every participant has a 2 in 3 chance of getting survodutide. Participants inject survodutide or placebo under their skin once a week for about one and a half years. In addition to the study medicine, all participants receive counselling to make changes to their diet and to exercise regularly.\n\nParticipants are in the study for about 1 year and 7 months. During this time, it is planned that participants visit the study site up to 14 times and receive 6 phone calls by the site staff.\n\nThe doctors check participants' health and take note of any unwanted effects. The participants' body weight is regularly measured. The results are compared between the groups to see whether the treatment works.",
@@ -184,7 +192,7 @@
    "lon": 4.0355
   },
   {
-   "facility": "Edegem - UNIV UZ Antwerpen",
+   "facility": "Universitair Ziekenhuis Antwerpen",
    "city": "Edegem",
    "state": null,
    "country": "Belgium",
@@ -202,7 +210,7 @@
    "lon": 4.70093
   },
   {
-   "facility": "Roeselare - HOSP AZ Delta",
+   "facility": "AZ Delta",
    "city": "Roeselare",
    "state": null,
    "country": "Belgium",
@@ -562,7 +570,7 @@
    "lon": null
   },
   {
-   "facility": "Noritake Clinic",
+   "facility": "Nagase Clinic",
    "city": "Ibaraki, Ushiku",
    "state": null,
    "country": "Japan",
@@ -625,15 +633,6 @@
    "lon": 170.50361
   },
   {
-   "facility": "Southern Clinical Trials Tasman",
-   "city": "Nelson",
-   "state": null,
-   "country": "New Zealand",
-   "status": null,
-   "lat": -41.27078,
-   "lon": 173.28404
-  },
-  {
    "facility": "P3 Research-Newtown Wellington NZ-33770",
    "city": "Newtown Wellington NZ",
    "state": null,
@@ -659,6 +658,15 @@
    "status": null,
    "lat": -37.68611,
    "lon": 176.16667
+  },
+  {
+   "facility": "Southern Clinical Trials Tasman",
+   "city": "Nelson",
+   "state": "Nelson Region",
+   "country": "New Zealand",
+   "status": null,
+   "lat": -41.27078,
+   "lon": 173.28404
   },
   {
    "facility": "PI HOUSE Sp. z o.o., Gdansk",
@@ -697,7 +705,7 @@
    "lon": 22.29006
   },
   {
-   "facility": "Clinical Research Center METABOLICA lek. Robert Witek",
+   "facility": "METABOLICA Sp.zo.o. NZOZ METABOLICA Osrodek badan klinicznych",
    "city": "Tarnów",
    "state": null,
    "country": "Poland",
@@ -958,7 +966,7 @@
    "lon": -80.19366
   },
   {
-   "facility": "West Orange Endocrinology",
+   "facility": "West Orange Endocrinology, PA",
    "city": "Ocoee",
    "state": "Florida",
    "country": "United States",
@@ -1120,7 +1128,7 @@
    "lon": -78.88669
   },
   {
-   "facility": "Texas Diabetes and Endocrinology",
+   "facility": "Texas Diabetes and Endocrinology - Central Austin",
    "city": "Austin",
    "state": "Texas",
    "country": "United States",
@@ -1175,7 +1183,7 @@
   }
  ],
  "registry_url": "https://clinicaltrials.gov/study/NCT06066515",
- "content_hash": "652e0a04da0024d6",
+ "content_hash": "da3023a3adaf3fc4",
  "collections": [
   "type-2-diabetes"
  ],
@@ -1239,5 +1247,155 @@
   "notes": []
  },
  "in_watchlist": true,
- "history": []
+ "history": [
+  {
+   "change_id": "78fd4bb739651634",
+   "type": "endpoint_change",
+   "field": "primary_outcomes",
+   "old_value": [
+    "Percentage change in body weight from baseline to Week 76",
+    "Achievement of body weight reduction ≥5% (yes/no) from baseline to Week 76"
+   ],
+   "new_value": [
+    "Treatment-Regimen Estimand: Percentage Change in Body Weight From Baseline to Week 76 (%)",
+    "Efficacy Estimand: Percentage Change in Body Weight From Baseline to Week 76 (%)",
+    "Treatment-Regimen Estimand: Achievement of Body Weight Reduction >= 5% (Yes/no) From Baseline to Week 76",
+    "Efficacy Estimand: Achievement of Body Weight Reduction >= 5% (Yes/no) From Baseline to Week 76"
+   ],
+   "detected_date": "2026-12-28",
+   "collections": [
+    "type-2-diabetes"
+   ]
+  },
+  {
+   "change_id": "9c5de4a0cb80becf",
+   "type": "site_added",
+   "field": "sites",
+   "old_value": null,
+   "new_value": [
+    {
+     "facility": "Universitair Ziekenhuis Antwerpen",
+     "city": "Edegem",
+     "state": null,
+     "country": "Belgium"
+    },
+    {
+     "facility": "AZ Delta",
+     "city": "Roeselare",
+     "state": null,
+     "country": "Belgium"
+    },
+    {
+     "facility": "Nagase Clinic",
+     "city": "Ibaraki, Ushiku",
+     "state": null,
+     "country": "Japan"
+    },
+    {
+     "facility": "Southern Clinical Trials Tasman",
+     "city": "Nelson",
+     "state": "Nelson Region",
+     "country": "New Zealand"
+    },
+    {
+     "facility": "METABOLICA Sp.zo.o. NZOZ METABOLICA Osrodek badan klinicznych",
+     "city": "Tarnów",
+     "state": null,
+     "country": "Poland"
+    },
+    {
+     "facility": "West Orange Endocrinology, PA",
+     "city": "Ocoee",
+     "state": "Florida",
+     "country": "United States"
+    },
+    {
+     "facility": "Texas Diabetes and Endocrinology - Central Austin",
+     "city": "Austin",
+     "state": "Texas",
+     "country": "United States"
+    }
+   ],
+   "detected_date": "2026-12-28",
+   "context": {
+    "site_count_before": 118,
+    "site_count_after": 118
+   },
+   "collections": [
+    "type-2-diabetes"
+   ]
+  },
+  {
+   "change_id": "0480a46e8271285c",
+   "type": "site_removed",
+   "field": "sites",
+   "old_value": [
+    {
+     "facility": "Edegem - UNIV UZ Antwerpen",
+     "city": "Edegem",
+     "state": null,
+     "country": "Belgium"
+    },
+    {
+     "facility": "Roeselare - HOSP AZ Delta",
+     "city": "Roeselare",
+     "state": null,
+     "country": "Belgium"
+    },
+    {
+     "facility": "Noritake Clinic",
+     "city": "Ibaraki, Ushiku",
+     "state": null,
+     "country": "Japan"
+    },
+    {
+     "facility": "Southern Clinical Trials Tasman",
+     "city": "Nelson",
+     "state": null,
+     "country": "New Zealand"
+    },
+    {
+     "facility": "Clinical Research Center METABOLICA lek. Robert Witek",
+     "city": "Tarnów",
+     "state": null,
+     "country": "Poland"
+    },
+    {
+     "facility": "West Orange Endocrinology",
+     "city": "Ocoee",
+     "state": "Florida",
+     "country": "United States"
+    },
+    {
+     "facility": "Texas Diabetes and Endocrinology",
+     "city": "Austin",
+     "state": "Texas",
+     "country": "United States"
+    }
+   ],
+   "new_value": null,
+   "detected_date": "2026-12-28",
+   "context": {
+    "site_count_before": 118,
+    "site_count_after": 118
+   },
+   "collections": [
+    "type-2-diabetes"
+   ]
+  },
+  {
+   "change_id": "6f99a4438556bb97",
+   "type": "results_posted",
+   "field": "has_results",
+   "old_value": false,
+   "new_value": true,
+   "detected_date": "2026-12-28",
+   "context": {
+    "results_first_posted": "2026-12-28"
+   },
+   "collections": [
+    "type-2-diabetes"
+   ]
+  }
+ ]
 }
