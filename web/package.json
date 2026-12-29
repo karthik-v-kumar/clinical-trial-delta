@@ -5,7 +5,7 @@
   "type": "module",
   "description": "Clinical Trial Delta: static site that reads the committed data/ JSON.",
   "engines": {
-    "node": ">=22.12"
+    "node": ">=22.18"
   },
   "scripts": {
     "copy-data": "node scripts/copy-data.mjs",
@@ -14,14 +14,14 @@
     "prebuild": "npm run copy-data",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "check": "tsc --noEmit && node scripts/check-fetch-targets.mjs"
+    "check": "tsc --noEmit && node scripts/check-fetch-targets.mjs && node --test \"scripts/*.test.mjs\""
   },
   "devDependencies": {
     "typescript": "^7.0.2",
     "vite": "^8.3.7"
   },
   "dependencies": {
-    "@fontsource-variable/source-sans-3": "5.3.1",
-    "@fontsource-variable/source-serif-4": "5.3.1"
+    "@fontsource-variable/archivo": "6.0.1",
+    "@fontsource-variable/atkinson-hyperlegible-next": "6.0.0"
   }
 }

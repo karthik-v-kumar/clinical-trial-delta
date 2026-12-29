@@ -1,87 +1,49 @@
 // Small shared pieces used by more than one page.
 
 import { h, link, type Child } from "./dom";
-import {
-  CHANGE_LABELS,
-  describeChange,
-  formatDate,
-  phaseBucket,
-  phaseLabel,
-  phaseTermKey,
-  statusLabel,
-  statusTermKey,
-} from "./format";
+import { formatInt, phaseBucket, phaseLabel, phaseTermKey, statusLabel, statusTermKey } from "./format";
 import { term } from "./glossary";
-import type { ChangeCore, CollectionSummary } from "./types";
+import { openDot } from "./marks";
+import type { CollectionSummary, Meta } from "./types";
+import type { Tone } from "./config";
 
-/** Status as a tappable chip. Recruiting gets a filled dot; the label always carries the meaning. */
-export function statusChip(status: string | null | undefined): HTMLElement {
-  const chip = term(statusTermKey(status), statusLabel(status));
-  chip.classList.add("chip", "chip-status");
-  if (status) chip.dataset.status = status;
-  chip.prepend(h("span", { class: "dot", "aria-hidden": "true" }));
-  return chip;
+/** A full-width field of one tone, with its content in the page column. */
+export function band(tone: Tone, attrs: { id?: string; class?: string; accent?: string | null; label?: string }, ...children: Child[]): HTMLElement {
+  return h(
+    "section",
+    {
+      id: attrs.id,
+      class: `band tone-${tone}${attrs.class ? ` ${attrs.class}` : ""}`,
+      style: attrs.accent ? `--area:${attrs.accent}` : null,
+      "aria-label": attrs.label,
+    },
+    h("div", { class: "wrap" }, ...children),
+  );
 }
 
-export function phaseChip(phases: string[] | null | undefined): HTMLElement {
+/** The areas with these ids, in this order: the order of the bits in a mark's area mask. */
+export function areasIn(meta: Meta, ids: string[]): CollectionSummary[] {
+  return ids.flatMap((id) => meta.collections.find((c) => c.id === id) ?? []);
+}
+
+/** A trial's status in words, with its shape: filled is open, a ring is not open yet. */
+export function statusWords(status: string | null | undefined): HTMLElement {
+  return h("span", { class: "status", "data-status": status ?? undefined }, openDot(status), term(statusTermKey(status), statusLabel(status)));
+}
+
+export function phaseWords(phases: string[] | null | undefined): HTMLElement {
   const bucket = phaseBucket(phases);
-  const chip = term(phaseTermKey(bucket), phaseLabel(bucket));
-  chip.classList.add("chip");
-  return chip;
+  return term(phaseTermKey(bucket), phaseLabel(bucket));
 }
 
-export function stat(value: Child, label: Child): HTMLElement {
-  return h("div", { class: "stat" }, h("div", { class: "stat-value" }, value), h("div", { class: "stat-label" }, label));
+/** A condition's name with a square of its color. */
+export function areaTag(area: CollectionSummary, linked = false): HTMLElement {
+  const inside = [h("span", { class: "swatch", style: `background:${area.accent}`, "aria-hidden": "true" }), area.name];
+  return linked ? link(`/c/${area.id}`, { class: "area-tag" }, inside) : h("span", { class: "area-tag" }, inside);
 }
 
 export function emptyState(title: string, ...body: Child[]): HTMLElement {
   return h("div", { class: "empty" }, h("p", { class: "empty-title" }, title), h("p", null, ...body));
-}
-
-export function section(id: string, title: Child, ...children: Child[]): HTMLElement {
-  return h("section", { class: "section", id }, h("h2", null, title), ...children);
-}
-
-export function collectionTag(collection: CollectionSummary): HTMLElement {
-  return h(
-    "span",
-    { class: "collection-tag" },
-    h("span", { class: "swatch", style: `background:${collection.accent}`, "aria-hidden": "true" }),
-    collection.name,
-  );
-}
-
-export interface ChangeItemOptions {
-  change: ChangeCore;
-  /** When set, the item names the trial and links to it (feeds). */
-  trial?: { nctId: string; title: string | null };
-  collections?: CollectionSummary[];
-}
-
-/** One change, as a list item: what kind, when, what happened. */
-export function changeItem({ change, trial, collections }: ChangeItemOptions): HTMLElement {
-  const { headline, details } = describeChange(change);
-  return h(
-    "li",
-    { class: "change", "data-type": change.type },
-    h(
-      "div",
-      { class: "change-meta" },
-      h("span", { class: "change-type" }, CHANGE_LABELS[change.type] ?? change.type),
-      h("time", { datetime: change.detected_date }, `Detected ${formatDate(change.detected_date)}`),
-    ),
-    h("p", { class: "change-headline" }, headline),
-    details.map((line) => h("p", { class: "change-detail" }, line)),
-    trial
-      ? h(
-          "p",
-          { class: "change-trial" },
-          link(`/t/${trial.nctId}`, null, trial.title ?? trial.nctId),
-          h("span", { class: "nct" }, trial.nctId),
-        )
-      : null,
-    collections?.length ? h("p", { class: "change-collections" }, collections.map(collectionTag)) : null,
-  );
 }
 
 /** A "Show more" pager over a list that can be re-rendered. */
@@ -89,21 +51,55 @@ export function showMoreButton(remaining: number, step: number, onClick: () => v
   return h(
     "button",
     { type: "button", class: "button", onclick: onClick },
-    `Show ${Math.min(step, remaining)} more`,
-    h("span", { class: "muted" }, ` (${remaining.toLocaleString("en-US")} left)`),
+    remaining > step ? `Show ${formatInt(step)} more` : `Show the last ${formatInt(remaining)}`,
+    remaining > step ? h("span", { class: "quiet" }, ` of ${formatInt(remaining)}`) : null,
   );
 }
 
-export function errorBox(message: string): HTMLElement {
+export function select(id: string, options: [value: string, label: string][], value = ""): HTMLSelectElement {
   return h(
-    "div",
-    { class: "empty", role: "alert" },
-    h("p", { class: "empty-title" }, "This page could not load"),
-    h("p", null, message),
-    h("p", null, link("/", null, "Back to the home page")),
+    "select",
+    { id, class: "input" },
+    options.map(([v, label]) => h("option", { value: v, selected: v === value }, label)),
   );
 }
 
-export function loading(what: string): HTMLElement {
-  return h("p", { class: "loading", role: "status" }, `Loading ${what}…`);
+export function field(label: Child, control: HTMLElement, extra = ""): HTMLElement {
+  return h("label", { class: `control ${extra}`.trim() }, h("span", { class: "control-label" }, label), control);
+}
+
+/** "A disclosure": a summary line that opens. */
+export function details(summary: Child, open: boolean, ...children: Child[]): HTMLElement {
+  return h("details", { class: "more-detail", open }, h("summary", null, summary), h("div", { class: "more-body" }, ...children));
+}
+
+export function errorBox(title: string, message: string): HTMLElement {
+  return h(
+    "section",
+    { class: "band tone-paper" },
+    h(
+      "div",
+      { class: "wrap message", role: "alert" },
+      h("h1", { class: "tool-title" }, title),
+      h("p", { class: "lead" }, message),
+      h("p", null, link("/", { class: "button" }, "Go to the home page")),
+    ),
+  );
+}
+
+/** Short facts on one line, "Phase 2 · GLP-1 & obesity": a line breaks after a dot, never inside a short fact. */
+export function dotted(facts: (string | null | undefined | false)[]): Child {
+  const kept = facts.filter((fact): fact is string => !!fact);
+  return kept.map((fact, i) => {
+    const text = i < kept.length - 1 ? `${fact}\u00a0·` : fact;
+    return [fact.length > 30 ? text : h("span", { class: "keep" }, text), " "];
+  });
+}
+
+/** The length of the longest word, for CSS to size a headline that no word is ever split in. A line may break at a hyphen or slash. */
+export const lettersOf = (text: string): string => `--letters:${Math.max(6, ...text.split(/[\s\-–—/]+/).map((word) => word.length))}`;
+
+/** Holds the screen in the site's green until a page that takes a while is ready. */
+export function loading(): HTMLElement {
+  return h("section", { class: "band tone-field page-loading" }, h("div", { class: "wrap" }, h("p", { class: "loading", role: "status" }, "Loading…")));
 }

@@ -1,8 +1,7 @@
-// Distance and city matching for the "recruiting near a city" search and the
-// trial finder. Works entirely from the registry's own city coordinates; nothing
-// is sent anywhere.
+// Distance and city matching for the search near a place. Works entirely from the
+// registry's own city coordinates; nothing is sent anywhere.
 
-import type { Place, SitesIndex } from "./types";
+import type { Place } from "./types";
 
 export type City = Place;
 
@@ -45,30 +44,4 @@ export function matchCities(cities: City[], typed: string, limit = 8, weight?: (
   }
   const order = (a: City, b: City) => (weight ? weight(b) - weight(a) : 0) || cityName(a).localeCompare(cityName(b));
   return [...starts.sort(order), ...contains.sort(order)].slice(0, limit);
-}
-
-export interface NearbyTrial {
-  nctId: string;
-  nearest: City;
-  miles: number;
-  citiesInRange: number;
-}
-
-/** Trials with a recruiting site within `radius` miles of `origin`, nearest first. */
-export function trialsNear(index: SitesIndex, origin: City, radius: number): NearbyTrial[] {
-  const distance = index.cities.map((city) => milesBetween(origin, city));
-  const found: NearbyTrial[] = [];
-  for (const trial of index.trials) {
-    let best = -1;
-    let inRange = 0;
-    for (const i of trial.cities) {
-      const miles = distance[i];
-      if (miles === undefined || miles > radius) continue;
-      inRange += 1;
-      if (best === -1 || miles < (distance[best] ?? Infinity)) best = i;
-    }
-    const nearest = index.cities[best];
-    if (nearest) found.push({ nctId: trial.nct_id, nearest, miles: distance[best] ?? 0, citiesInRange: inRange });
-  }
-  return found.sort((a, b) => a.miles - b.miles || a.nctId.localeCompare(b.nctId));
 }

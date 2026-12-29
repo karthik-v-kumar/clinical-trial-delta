@@ -1278,7 +1278,7 @@ def describe_change(event: dict) -> tuple[str, str]:
     if kind == "enrollment_change":
         return f"Enrollment: {_feed_enrollment(old)} → {_feed_enrollment(new)}", ""
     if kind == "endpoint_change":
-        return "Primary endpoint wording changed", f"Now: {'; '.join(new or []) or 'none listed'}"
+        return "Primary endpoint changed", f"Now: {'; '.join(new or []) or 'none listed'}"
     if kind in ("site_added", "site_removed"):
         sites = new if kind == "site_added" else old
         count = len(sites or [])

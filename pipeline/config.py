@@ -149,7 +149,7 @@ def parse_watchlist(raw: dict) -> Watchlist:
         claim(cid, where)
         accent = _require_str(rc, "accent", where)
         if not _HEX.match(accent):
-            raise WatchlistError(f"{where}: accent must be a #RRGGBB colour")
+            raise WatchlistError(f"{where}: accent must be a #RRGGBB color")
         raw_queries = rc.get("queries")
         if not isinstance(raw_queries, list) or not raw_queries:
             raise WatchlistError(f"{where}: 'queries' must be a non-empty list")

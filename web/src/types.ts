@@ -21,6 +21,9 @@ export interface Site {
   lon: number | null;
 }
 
+/** A site as a change event lists it. */
+export type SiteRef = Pick<Site, "facility" | "city" | "state" | "country">;
+
 export interface ChecklistItem {
   text: string;
   group?: string;
@@ -54,24 +57,65 @@ export interface ChangeCore {
   context?: Record<string, unknown>;
 }
 
-/** One row of data/changes.json. */
-export interface ChangeEvent extends ChangeCore {
-  id: string;
+/** One change in days/<date>.json or drug-activity/<id>.json, listed once however many areas its trial is in. */
+export interface FeedChange extends ChangeCore {
   nct_id: string;
-  collection: string;
-  brief_title: string | null;
+  title: string | null;
+  sponsor: string | null;
+  phases: string[] | null;
+  areas: string[];
+}
+
+/** days/<date>.json: one day's changes, in the same order as its marks in home.json. */
+export interface DayFile {
+  schema_version: number;
+  date: string;
+  changes: FeedChange[];
+}
+
+/** home.json: every day as a string of marks (see notation.ts), and the counts behind the home page. */
+export interface HomeFile {
+  schema_version: number;
+  snapshot_date: string;
+  areas: string[];
+  days: [date: string, marks: string][];
+  fields: Record<string, [phase: string, total: number, recruiting: number, soon: number][]>;
+  places: { total: number; recruiting: number; countries: number; recruiting_trials: number };
+  example: {
+    nct_id: string;
+    title: string | null;
+    areas: string[];
+    summary: string;
+    facts: AISummary["facts"];
+    record: { phases: string[]; sponsor: string | null; enrollment: Enrollment | null; overall_status: string | null };
+  } | null;
+  checks: { published: number; passed: number; stale: number; rejected: number } | null;
+}
+
+/** places.json: every place with a trial site, as columns. Coordinates are in hundredths of a degree. */
+export interface PlacesFile {
+  schema_version: number;
+  areas: string[];
+  countries: number;
+  recruiting_trials: number;
+  lat: number[];
+  lon: number[];
+  any: number[];
+  open: number[];
+  by_area: { any: number[]; open: number[] }[];
+}
+
+/** drug-activity/<id>.json: a drug's changes, newest first, and [place, trials, recruiting] per place. */
+export interface DrugActivity {
+  schema_version: number;
+  id: string;
+  changes: FeedChange[];
+  places: [place: number, any: number, open: number][];
 }
 
 /** One entry of a trial file's history (collections merged). */
 export interface HistoryEntry extends ChangeCore {
   collections: string[];
-}
-
-export interface ChangesFile {
-  schema_version: number;
-  event_types: EventType[];
-  event_count: number;
-  events: ChangeEvent[];
 }
 
 export interface Trial {
@@ -181,16 +225,6 @@ export interface Place {
   lon: number;
 }
 
-export interface SitesIndex {
-  schema_version: number;
-  collection: string;
-  snapshot_date: string;
-  cities: Place[];
-  trials: { nct_id: string; cities: number[] }[];
-  recruiting_site_count: number;
-  sites_without_coordinates: number;
-}
-
 /** What a trial tests, grouped the way a patient would ask (pipeline INTERVENTION_KINDS). */
 export type InterventionKind = "medicine" | "device" | "lifestyle" | "procedure" | "other";
 
@@ -292,6 +326,16 @@ export interface ExpandingIndex {
   window_days: number;
   registered_days: number;
   trials: ExpandingTrial[];
+}
+
+/** data/site-moves.json: sites added and removed lately, by country (see scripts/derive.mjs). */
+export interface SiteMoves {
+  schema_version: number;
+  from: string;
+  to: string;
+  areas: string[];
+  /** Country, sites added, sites removed: one count for each area alone, then trials in several areas. */
+  countries: [string, number[], number[]][];
 }
 
 /** One drug in data/drugs/index.json. */

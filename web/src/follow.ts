@@ -105,10 +105,10 @@ window.addEventListener("storage", (event) => {
   if (event.key === KEY || event.key === null) for (const listener of listeners) listener();
 });
 
-/** A toggle button: "Follow" / "Following". */
-export function followButton(nctId: string, title: string | null, dataDate: string, extraClass = ""): HTMLElement {
+/** A toggle: "Follow" / "Following". A pill, or underlined words where many of them stand in a list. */
+export function followButton(nctId: string, title: string | null, dataDate: string, look: "button" | "text-button" = "button"): HTMLElement {
   if (!canFollow()) return h("span", { hidden: true });
-  const button = h("button", { type: "button", class: `button follow-button ${extraClass}`.trim() });
+  const button = h("button", { type: "button", class: look });
   const render = () => {
     const on = isFollowing(nctId);
     button.setAttribute("aria-pressed", String(on));

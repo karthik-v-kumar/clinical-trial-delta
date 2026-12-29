@@ -1,15 +1,15 @@
 # BUILD BRIEF — Clinical Trial Delta
 
 Name (chosen Nov 9, 2026): **Clinical Trial Delta**. The name states the product:
-ClinicalTrials.gov only serves a trial's current record; this app snapshots the
-registry daily and shows the *delta* — new trials, status flips, enrollment,
-endpoint, and site changes. Repo: `clinical-trial-delta` (public). The in-app
+ClinicalTrials.gov shows a record's history one study at a time; this app snapshots
+the registry daily and shows the *delta* across a whole condition — new trials,
+status flips, enrollment, endpoint, and site changes. Repo: `clinical-trial-delta` (public). The in-app
 display name is "Clinical Trial Delta" everywhere (title tag, header, README).
 
-Repo description (GitHub About): "Tracks clinical trials in GLP-1/obesity, type 2
-diabetes, and cholesterol — ClinicalTrials.gov only shows a trial's current record,
-so this snapshots the registry daily and surfaces what changed: new trials, status
-flips, enrollment, endpoint, and site changes. Includes a built-in AI evaluation
+Repo description (GitHub About): "Version history for the clinical trial registry:
+copies 6,000+ GLP-1/obesity, type 2 diabetes and cholesterol trials from
+ClinicalTrials.gov every day and lists every change across each condition, from
+status flips to enrollment, endpoints and sites. Includes a built-in AI evaluation
 suite." Topics: clinical-trials, clinicaltrials-gov, health-data, ai-evals,
 data-pipeline.
 
@@ -64,10 +64,11 @@ Two audiences, in this order:
 - Single study: `GET /api/v2/studies/{nctId}`.
 - Pace requests (~1/sec is plenty); the registry is ~600K studies total, our
   watchlist is a few thousand.
-- **Known limitation that shapes the design:** the API serves only the *current*
-  record — there is no history endpoint. Our daily snapshots are therefore the
-  only history that exists. Store one snapshot per day; git history of the data
-  directory doubles as the archive. Never overwrite a snapshot in place.
+- **Known limitation that shapes the design:** the public API serves only the
+  *current* record — there is no history endpoint. (The website has a Record
+  History tab, one study at a time.) Our daily snapshots are therefore the history
+  we compare. Store one snapshot per day; git history of the data directory doubles
+  as the archive. Never overwrite a snapshot in place.
 
 ## The watchlist (v1 seed — config file, editable without code changes)
 

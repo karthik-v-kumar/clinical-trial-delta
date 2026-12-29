@@ -98,7 +98,7 @@ def _heading(line: str, next_is_bullet: bool = False) -> tuple[str, str | None, 
         inline = rest[1:].strip()
         return (kind, None, inline or None)
     if has_criteria and rest[-1] in ":：" and len(rest) <= MAX_GROUP_LENGTH:
-        # "Inclusion Criteria for healthy subjects:" -> a labelled group.
+        # "Inclusion Criteria for healthy subjects:" -> a labeled group.
         return (kind, _clean(rest[:-1]), None)
     if has_criteria and rest.startswith("(") and rest.endswith(")") and len(rest) <= MAX_GROUP_LENGTH:
         return (kind, _clean(rest[1:-1]), None)

@@ -179,7 +179,7 @@ export const GLOSSARY: Record<string, GlossaryEntry> = {
   "status-withdrawn": {
     title: "Withdrawn",
     group: "Statuses",
-    text: "The trial was cancelled before anyone enrolled.",
+    text: "The trial was canceled before anyone enrolled.",
   },
   "status-unknown": {
     title: "Unknown status",

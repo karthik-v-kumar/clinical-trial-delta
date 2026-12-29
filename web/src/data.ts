@@ -5,17 +5,20 @@
 
 import type {
   AISummary,
-  ChangesFile,
   ClinicalIndex,
   Collection,
+  DayFile,
+  DrugActivity,
   DrugFile,
   DrugIndex,
   EvalHistory,
   EvalReport,
   ExpandingIndex,
   FinderIndex,
+  HomeFile,
   Meta,
-  SitesIndex,
+  PlacesFile,
+  SiteMoves,
   SummaryIndex,
   Trial,
 } from "./types";
@@ -57,14 +60,17 @@ export function loadMetaFresh(): Promise<Meta> {
 }
 
 export const loadMeta = (): Promise<Meta> => cached<Meta>("meta.json");
-export const loadChanges = (): Promise<ChangesFile> => cached<ChangesFile>("changes.json");
+export const loadHome = (): Promise<HomeFile> => cached<HomeFile>("home.json");
+export const loadPlaces = (): Promise<PlacesFile> => cached<PlacesFile>("places.json");
+export const loadDay = (date: string): Promise<DayFile> => cached<DayFile>(`days/${encodeURIComponent(date)}.json`);
+export const loadDrugActivity = (id: string): Promise<DrugActivity> =>
+  cached<DrugActivity>(`drug-activity/${encodeURIComponent(id)}.json`);
 export const loadCollection = (id: string): Promise<Collection> =>
   cached<Collection>(`collections/${encodeURIComponent(id)}.json`);
-export const loadSites = (id: string): Promise<SitesIndex> =>
-  cached<SitesIndex>(`sites/${encodeURIComponent(id)}.json`);
 export const loadFinder = (): Promise<FinderIndex> => cached<FinderIndex>("finder.json");
 export const loadClinical = (): Promise<ClinicalIndex> => cached<ClinicalIndex>("clinical.json");
 export const loadExpanding = (): Promise<ExpandingIndex> => cached<ExpandingIndex>("expanding.json");
+export const loadSiteMoves = (): Promise<SiteMoves> => cached<SiteMoves>("site-moves.json");
 export const loadDrugIndex = (): Promise<DrugIndex> => cached<DrugIndex>("drugs/index.json");
 export const loadDrug = (id: string): Promise<DrugFile> => cached<DrugFile>(`drugs/${encodeURIComponent(id)}.json`);
 export const loadTrial = (nctId: string): Promise<Trial> =>

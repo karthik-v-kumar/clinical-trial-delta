@@ -42,12 +42,32 @@ def test_every_sponsor_of_note_is_queried_within_its_collection():
         assert set(c.sponsors_of_note) <= queried, c.id
 
 
+def _contrast(a, b):
+    def luminance(color):
+        channels = [int(color[i : i + 2], 16) / 255 for i in (1, 3, 5)]
+        r, g, b = (c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4 for c in channels)
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b
+
+    light, dark = sorted((luminance(a), luminance(b)), reverse=True)
+    return (light + 0.05) / (dark + 0.05)
+
+
+def test_accents_are_readable_and_distinct():
+    """The site sets ink text on an accent and draws accent marks on green (DESIGN.md)."""
+    accents = [c.accent for c in load_watchlist().collections]
+    assert len(set(accents)) == len(accents)
+    for accent in accents:
+        assert _contrast(accent, "#08201b") >= 4.5, f"ink text on {accent}"
+        assert _contrast(accent, "#0b4a3f") >= 3, f"{accent} marks on the green field"
+        assert _contrast(accent, "#08352d") >= 3, f"{accent} marks on the dark green field"
+
+
 def test_query_hash_changes_only_with_matching_rules(raw):
     base = parse_watchlist(raw).collections[0].query_hash()
-    relabelled = copy.deepcopy(raw)
-    relabelled["collections"][0]["queries"][0]["label"] = "new label"
-    relabelled["collections"][0]["name"] = "New name"
-    assert parse_watchlist(relabelled).collections[0].query_hash() == base
+    relabeled = copy.deepcopy(raw)
+    relabeled["collections"][0]["queries"][0]["label"] = "new label"
+    relabeled["collections"][0]["name"] = "New name"
+    assert parse_watchlist(relabeled).collections[0].query_hash() == base
     edited = copy.deepcopy(raw)
     edited["collections"][0]["queries"][0]["intr"].append("mazdutide")
     assert parse_watchlist(edited).collections[0].query_hash() != base

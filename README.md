@@ -1,10 +1,15 @@
 # Clinical Trial Delta
 
-Tracks clinical trials in GLP-1/obesity, type 2 diabetes, and cholesterol.
-ClinicalTrials.gov only shows a trial's *current* record, so Clinical Trial Delta
-snapshots the registry every day and surfaces what changed: new trials, status
-flips, enrollment, endpoint, and site changes.
+Version history for the clinical trial registry, in three conditions: GLP-1 and
+obesity, type 2 diabetes, and cholesterol.
 
+ClinicalTrials.gov shows how a record changed one study at a time, on that
+study's Record History tab. Clinical Trial Delta copies more than 6,000 trials
+every day, compares each copy with the one before, and lists every change across
+a whole condition: new trials, status flips, enrollment, endpoints, dates, sites
+and posted results.
+
+Live at [clinical-trial-delta-delta.vercel.app](https://clinical-trial-delta-delta.vercel.app).
 Public registry data only. Information and links, not medical advice.
 
 It also has a **Find a trial** page for patients and caregivers: the trials in
@@ -26,8 +31,8 @@ Visitors can also:
 - **Subscribe to RSS feeds** of the latest changes, overall and per collection
   (`data/feeds/*.xml`).
 - **Browse by drug.** 27 drugs, defined in `pipeline/watchlist.json` (`drugs`),
-  each with every tracked trial that lists it as a treatment, its phase and
-  status charts, and recent changes.
+  each with every tracked trial that lists it as a treatment, drawn one dot per
+  trial, its changes, and where it is recruiting.
 - **Print a summary for their doctor** (`/t/<NCT>/print`): key facts, the AI
   summary with its verification note, the eligibility checklist and questions to
   ask the study team.
@@ -68,8 +73,9 @@ watchlist.json ──► fetch ──► normalize ──► snapshot ──► 
   API at all.
 - **Snapshot:** `data/snapshots/YYYY-MM-DD.json` is written once a day and
   never overwritten. It points to content-addressed records in
-  `data/snapshots/records/`, so an unchanged trial is stored only once. The API
-  has no history endpoint, so these snapshots are the only history there is.
+  `data/snapshots/records/`, so an unchanged trial is stored only once. The
+  registry's public API serves only the current record, so these snapshots are
+  the history this site compares.
 - **Diff:** compares today's snapshot with the previous one and emits change
   events of these types: `new_trial`, `status_change`, `enrollment_change`,
   `endpoint_change`, `site_added`, `site_removed`, `date_change`,
@@ -106,7 +112,7 @@ registry record; verify on ClinicalTrials.gov".
 - **Checks before publishing:** the summary's phase, sponsor, enrollment and
   status must match the record exactly, any phase or head count in the prose must
   agree, and any NCT number cited must exist. Failures are not published; they
-  show on the Evals page.
+  show on the AI checks page (`/evals`).
 - **Evals** (`python -m pipeline.evals`, every refresh): 30 hand-written cases in
   `evals/golden.json` (summary faithfulness, eligibility parsing, refusal and
   grounding), free automatic checks, and an AI judge that scores faithfulness and
@@ -169,7 +175,7 @@ that match only because of the edit are not reported as "new trials".
 | `data/meta.json` | Snapshot date, run info, per-collection counts (trials, recruiting, recent changes) |
 | `data/changes.json` | Every change event ever detected, oldest first (append-only) |
 | `data/collections/<id>.json` | Collection metadata, trials-by-phase and trials-by-status counts, trial table rows |
-| `data/sites/<id>.json` | Cities where a collection's trials are recruiting, for the near-a-city search |
+| `data/sites/<id>.json` | Cities where a collection's trials are recruiting (not read by the site, which makes its maps from the trial files) |
 | `data/finder.json` | Every trial that is recruiting or not yet recruiting and names a mappable site: cities recruiting now, cities with sites not open yet, planned start, age and sex limits, what is tested, placebo group, and recent news (started recruiting, sites added) for the Find a trial page |
 | `data/clinical.json` | For the clinician view: per open trial, lab cut-offs quoted from the criteria, design, comparators, primary endpoints, target enrollment and primary completion |
 | `data/expanding.json` | Open trials that may still be adding sites, with their signs (sites added, enrollment raised, not yet recruiting, newly posted) and sites per country |
@@ -196,28 +202,61 @@ pipeline/            Python package (standard library only)
   watchlist.json     what to track
   test_*.py          tests, next to the code (fixtures in pipeline/fixtures/)
 data/                committed JSON; the site reads nothing else
-web/                 the site: Vite + TypeScript, hand-rolled CSS and SVG charts
+web/                 the site: Vite + TypeScript, no framework, no chart library
   src/data.ts        the only network code: same-origin GETs of /data/*.json
-  src/pages/         home, collection, trial, glossary
-  src/charts.ts      bar charts with numbered, titled axes
+  src/pages/         one file per page
+  src/notation.ts    which mark stands for which change (drawn in marks.ts)
+  src/history.ts     the history plot: one mark per change, day by day
+  src/field.ts       dot fields: one dot per trial
+  src/map.ts         the maps, drawn from the places that host trials
+  src/lane.ts        a trial's dates, to scale
+  src/drawings.ts    each change, to scale
   src/glossary.ts    plain-language explanations for every trial term
-  scripts/           copy-data.mjs (build step), check-fetch-targets.mjs (CI)
+  src/styles/        tokens.css holds every color, size and space
+  scripts/           copy-data.mjs and derive.mjs (build step),
+                     check-fetch-targets.mjs (CI), tests
   vercel.json        Vercel settings; the Vercel project root is web/
-docs/                design and ops notes
+DESIGN.md            the design system: read it before changing what visitors see
+docs/                acceptance notes
 .github/workflows/   refresh.yml (daily), tests.yml
 ```
 
 ## The site
 
-A static single-page app with three kinds of page: the home page (collections
-and the latest changes), a page per collection (charts, a recruiting-near-a-city
-search, recent changes, a sortable trial table) and a page per trial. Every trial
-term is tappable for a plain-language explanation, and the header shows the date
-of the data and warns when it is stale.
+A static single-page app. The design follows one rule, set out in
+[DESIGN.md](DESIGN.md): every mark is one real thing. One mark is one change, one
+dot is one trial, and color only ever means a condition.
 
-The site reads only the committed JSON. `web/scripts/copy-data.mjs` copies it
-from `data/` into the build (snapshots are left out). No page calls an LLM, an
-API or any third-party host; `npm run check` fails the build if that changes.
+| Page | What it shows |
+|---|---|
+| `/` | Every change since November 9, 2026, one mark each; the latest day's changes; a map to search near a city; the three conditions and the drugs; one AI summary next to its check |
+| `/c/<id>` | A condition: every trial as a dot, grouped by phase, status, start or size; its history; where it is recruiting; the table of all its trials |
+| `/t/<NCT>` | A trial: its dates and enrollment to scale, the AI summary beside the record it was checked against, every change, what is tested, who can join, and where |
+| `/t/<NCT>/print` | The same trial on paper, for a doctor's visit |
+| `/drugs`, `/d/<id>` | The 27 drugs, and one page for each |
+| `/find` | Trials near a place, by age and sex, with a view for clinicians |
+| `/clinicians` | Sites added and removed, country by country, and trials that may still be adding sites |
+| `/evals` | AI checks: every test case, the judge's scores, and the check against the record |
+| `/following`, `/glossary` | Trials a visitor follows; every term explained |
+
+Every trial term can be tapped for a plain-language explanation. The footer gives
+the date of the data, and a bar across the top warns when it is stale.
+
+The site reads only files made from the committed JSON. `web/scripts/copy-data.mjs`
+copies what the pages need from `data/` into the build, and `web/scripts/derive.mjs`
+regroups the same facts into small files, so a page loads one day's changes or one
+map instead of the whole feed:
+
+| Built file | What it holds |
+|---|---|
+| `home.json` | Every day's marks, and the counts behind the home page's drawings |
+| `days/<date>.json` | One day's changes |
+| `places.json` | Every place with a trial site, for the maps |
+| `drug-activity/<id>.json` | One drug's changes and places |
+| `site-moves.json` | Sites added and removed in the last 60 days, by country; a site whose name was only respelled is left out |
+
+No page calls an LLM, an API or any third-party host; `npm run check` fails the
+build if that changes.
 
 ```bash
 cd web

@@ -1,0 +1,121 @@
+/* On paper: black on white, no site around it, and nothing that needs a screen. */
+
+@media print {
+  @page {
+    margin: 14mm;
+  }
+  :root {
+    color-scheme: light;
+    --paper: #ffffff;
+    --mint: #ffffff;
+    --field: #ffffff;
+    --field-lift: #eeeeee;
+    --ink: #000000;
+    --ink-2: #333333;
+    --on-field: #000000;
+    --on-field-2: #333333;
+    --line: #999999;
+    --control: #666666;
+    --field-line: #999999;
+    --field-control: #666666;
+    --band: 10mm;
+  }
+  .site-header,
+  .site-footer,
+  .alert-bar,
+  .skip,
+  .menu,
+  .sheet-side,
+  .actions,
+  .button,
+  .term-popup {
+    display: none !important;
+  }
+  body {
+    font-size: 10.5pt;
+    line-height: 1.4;
+  }
+  .wrap {
+    width: 100%;
+  }
+  .term {
+    border: 0;
+  }
+  a {
+    text-decoration: none;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    break-after: avoid;
+  }
+  li,
+  tr,
+  .sheet-facts > div,
+  .sheet-ages {
+    break-inside: avoid;
+  }
+  .sheet-band {
+    padding: 0;
+  }
+  .sheet-band > .wrap {
+    display: block;
+  }
+  .sheet {
+    margin: 0;
+    padding: 0;
+  }
+  /* Browsers leave backgrounds off paper, and a solid dot without one reads as a ring. */
+  .dot,
+  .tile,
+  .swatch {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .sheet > * + * {
+    margin-top: 7mm;
+  }
+  .sheet .tool-title {
+    font-size: 19pt;
+  }
+  .sheet h2 {
+    margin-bottom: 3mm;
+    font-size: 14pt;
+  }
+  .sheet h3 {
+    font-size: 11.5pt;
+  }
+  .sheet-facts,
+  .sheet-criteria {
+    grid-template-columns: 1fr 1fr;
+    gap: 3mm 8mm;
+  }
+  .sheet-facts {
+    padding-block: 4mm;
+  }
+  /* Two long lists side by side would split badly over pages. */
+  .sheet-criteria {
+    display: block;
+  }
+  .sheet-criteria > div + div {
+    margin-top: 6mm;
+  }
+  .sheet .checks {
+    gap: 1.6mm;
+  }
+  .sheet .fine,
+  .sheet-summary {
+    font-size: 9.5pt;
+  }
+  .sheet-summary {
+    font-size: 11.5pt;
+  }
+  .sheet-questions,
+  .sheet-notes {
+    break-inside: avoid;
+  }
+  .sheet svg {
+    max-width: 100%;
+  }
+}

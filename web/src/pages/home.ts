@@ -1,156 +1,185 @@
-// Home: the collections as cards, then the latest changes across all of them.
+// Home: the whole history first, then the day's changes, trials near a city,
+// the three conditions, the drugs, and one AI summary next to its check.
 
-import { APP_NAME, type Page } from "../config";
-import { loadChanges } from "../data";
+import { aiNote, factCheck, markedSummary } from "../checked";
+import { APP_NAME, REGISTRY_URL, type Page } from "../config";
+import { loadDay, loadDrugIndex, loadHome } from "../data";
 import { h, link } from "../dom";
+import { dotField, fieldKey, sharedScale, type SharedScale } from "../field";
 import { formatDate, formatInt, plural } from "../format";
 import { term } from "../glossary";
-import type { ChangeEvent, CollectionSummary, Meta } from "../types";
-import { changeItem, emptyState, section, stat } from "../ui";
+import { historyDays, historyExplorer } from "../history";
+import { openSpots } from "../map";
+import { nearMap } from "../near";
+import { summarySquares } from "../squares";
+import { phaseDots } from "../trials";
+import type { CollectionSummary, DrugEntry, HomeFile, Meta } from "../types";
+import { areasIn, band } from "../ui";
 
-const FEED_LENGTH = 20;
-const COUNT_WORDS = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
-const countWord = (n: number) => COUNT_WORDS[n] ?? formatInt(n);
+const DRUGS_SHOWN = 14;
 
-/** Newest first, one entry per registry change (a trial in two collections appears once). */
-export function latestChanges(events: ChangeEvent[], limit: number): { event: ChangeEvent; collections: string[] }[] {
-  const byChange = new Map<string, { event: ChangeEvent; collections: string[] }>();
-  for (let i = events.length - 1; i >= 0; i--) {
-    const event = events[i];
-    if (!event) continue;
-    const seen = byChange.get(event.change_id);
-    if (seen) seen.collections.unshift(event.collection);
-    else byChange.set(event.change_id, { event, collections: [event.collection] });
-  }
-  return [...byChange.values()]
-    .sort((a, b) => b.event.detected_date.localeCompare(a.event.detected_date))
-    .slice(0, limit);
-}
-
-function collectionCard(collection: CollectionSummary, windowDays: number): HTMLElement {
+function hero(meta: Meta, plot: HTMLElement): HTMLElement {
   return h(
-    "li",
-    { class: "card collection-card", style: `--accent:${collection.accent}` },
-    h("h3", null, link(`/c/${collection.id}`, { class: "card-link" }, collection.name)),
-    h("p", { class: "card-why" }, collection.why_it_matters),
+    "section",
+    { class: "hero tone-field", "aria-labelledby": "claim" },
     h(
       "div",
-      { class: "stats" },
-      stat(formatInt(collection.trial_count), term("clinical-trial", "trials")),
-      stat(formatInt(collection.recruiting_count), term("status-recruiting", "recruiting now")),
-      stat(formatInt(collection.changes_recent), [term("change", "changes"), ` in ${windowDays} days`]),
+      { class: "wrap" },
+      h("h1", { id: "claim", class: "claim" }, "Version history for the clinical trial registry"),
+      h(
+        "div",
+        { class: "hero-line" },
+        h(
+          "p",
+          { class: "lead" },
+          `Every mark is one change to one of ${formatInt(meta.totals.trials)} trials, caught by comparing ClinicalTrials.gov with itself every day.`,
+        ),
+        h("a", { class: "button button-main", href: "#near-title" }, "Find a trial near you"),
+      ),
+      plot,
     ),
-    collection.partial ? h("p", { class: "note" }, "Part of this collection could not be refreshed on the last run.") : null,
+  );
+}
+
+function near(home: HomeFile, areas: CollectionSummary[]): HTMLElement {
+  const { places } = home;
+  return nearMap({
+    title: "Find a trial near you",
+    tone: "field",
+    spots: (file) => openSpots(file, areas.map((a) => a.accent)),
+    rest: { count: plural(places.recruiting_trials, "trial"), words: ` recruiting in ${formatInt(places.recruiting)} cities and towns` },
+    findHref: "/find",
+    findLabel: "See every open trial",
+    key: () =>
+      `One bright dot is one trial recruiting in one place. The faint dots are all ${formatInt(places.total)} cities and towns that have hosted these trials, in ${formatInt(places.countries)} countries.`,
+    foot: h("p", { class: "near-pro" }, "Clinical professional? ", link("/clinicians", null, "See the clinician view and trials adding sites")),
+  });
+}
+
+/** One condition as a field of its color, with a dot for each of its trials. */
+function condition(area: CollectionSummary, home: HomeFile, days: number, scale: SharedScale): HTMLElement {
+  const { states, byPhase, counts } = phaseDots(home.fields[area.id] ?? []);
+  return h(
+    "section",
+    { class: "condition tone-area", style: `--area:${area.accent}`, "aria-labelledby": `area-${area.id}` },
+    h("h2", { id: `area-${area.id}` }, link(`/c/${area.id}`, null, area.name)),
+    h("p", { class: "condition-why" }, area.why_it_matters),
+    h(
+      "div",
+      { class: "condition-field" },
+      h("p", { class: "condition-count" }, h("strong", null, plural(states.length, "trial")), `, ${plural(area.changes_recent, "change")} in ${days} days`),
+      fieldKey(counts),
+      dotField({
+        states,
+        groupings: [byPhase],
+        title: `${plural(states.length, "trial")} in ${area.name}, one dot each.`,
+        cap: (width) => (width < 420 ? 360 : 400),
+        scale,
+        source: `Source: ClinicalTrials.gov, ${formatDate(home.snapshot_date)}`,
+      }),
+    ),
+  );
+}
+
+function drugIndex(drugs: DrugEntry[], areas: CollectionSummary[]): HTMLElement {
+  const shown = [...drugs].sort((a, b) => b.trial_count - a.trial_count).slice(0, DRUGS_SHOWN);
+  return band(
+    "paper",
+    { class: "drugs-band" },
+    h("h2", null, "Or start from a drug"),
+    h("p", { class: "lead" }, "With the number of tracked trials that test it."),
+    h(
+      "ul",
+      { class: "drug-run" },
+      shown.map((drug) => {
+        const area = areas.find((a) => a.id === drug.collections[0]);
+        return h(
+          "li",
+          { style: area ? `--area:${area.accent}` : null },
+          link(`/d/${drug.id}`, null, h("span", { class: "drug-run-name" }, drug.name), " ", h("span", { class: "num" }, formatInt(drug.trial_count))),
+        );
+      }),
+    ),
+    h("p", { class: "drugs-all" }, link("/drugs", { class: "button" }, `All ${drugs.length} drugs`)),
+  );
+}
+
+function aiSection(home: HomeFile, areas: CollectionSummary[]): HTMLElement | null {
+  const { example, checks } = home;
+  if (!example || !checks) return null;
+  const mine = areas.filter((a) => example.areas.includes(a.id));
+  const odd = checks.stale + (checks.published - checks.passed - checks.stale);
+  return band(
+    "mint",
+    { class: "ai-band", accent: mine[0]?.accent ?? null },
+    h("h2", null, "AI writes the summaries. The record checks them."),
+    h(
+      "div",
+      { class: "ai-example" },
+      h(
+        "div",
+        null,
+        h("blockquote", { class: "ai-quote" }, h("p", null, markedSummary(example.summary, example.facts))),
+        h("p", { class: "fine" }, "The published summary of ", link(`/t/${example.nct_id}`, null, example.title ?? example.nct_id)),
+        aiNote(`${REGISTRY_URL}study/${example.nct_id}`),
+      ),
+      h(
+        "div",
+        null,
+        factCheck(example.facts, example.record),
+        h(
+          "p",
+          { class: "fine" },
+          "A summary is published only when the ",
+          term("phase", "phase"),
+          ", ",
+          term("sponsor", "sponsor"),
+          ", ",
+          term("enrollment", "enrollment"),
+          " and ",
+          term("status", "status"),
+          " the AI states with it match the record exactly.",
+        ),
+      ),
+    ),
+    h(
+      "div",
+      { class: "ai-all" },
+      h("h3", null, `${formatInt(checks.passed)} of ${formatInt(checks.published)} published summaries match today's record`),
+      summarySquares({
+        total: checks.published,
+        odd,
+        oddWords: odd === checks.stale ? "out of date, so hidden for now" : "did not pass, so hidden",
+        label: `${formatInt(checks.published)} squares, one per published summary. ${formatInt(checks.passed)} are filled.`,
+      }),
+      h("p", { class: "ai-more" }, link("/evals", { class: "button" }, "See every check")),
+    ),
   );
 }
 
 export async function homePage(meta: Meta): Promise<Page> {
-  const changes = await loadChanges();
-  const byId = new Map(meta.collections.map((c) => [c.id, c]));
-  const feed = latestChanges(changes.events, FEED_LENGTH);
+  const [home, drugs] = await Promise.all([loadHome(), loadDrugIndex()]);
+  const areas = areasIn(meta, home.areas);
   const since = meta.tracking_since ?? meta.snapshot_date;
-
+  const { plot, list } = historyExplorer({
+    days: historyDays(home),
+    areas,
+    load: async (date) => (await loadDay(date)).changes,
+    note: [
+      `${formatInt(meta.totals.changes_all_time)} recorded since ${formatDate(since)}. `,
+      h("a", { href: "/data/feeds/all.xml", type: "application/rss+xml" }, "RSS feed"),
+    ],
+  });
+  const scale = sharedScale();
   const node = h(
     "div",
-    { class: "page" },
-    h(
-      "div",
-      { class: "hero" },
-      h("p", { class: "eyebrow" }, "Independent registry monitor · Updated daily"),
-      h("h1", null, "Version history for the clinical trial registry"),
-      h(
-        "p",
-        { class: "lede" },
-        "ClinicalTrials.gov publishes only the current version of each study. ",
-        `${APP_NAME} keeps a daily copy of ${formatInt(meta.totals.trials)} `,
-        term("study-type", "interventional trials"),
-        ` across ${countWord(meta.collections.length)} therapeutic areas and records every change to their `,
-        term("status", "status"),
-        ", ",
-        term("enrollment", "enrollment"),
-        ", ",
-        term("primary-endpoint", "endpoints"),
-        ", dates, ",
-        term("site", "sites"),
-        " and posted results.",
-      ),
-      h(
-        "ul",
-        { class: "hero-facts" },
-        h("li", null, "Recorded daily since ", h("strong", null, formatDate(since))),
-        h(
-          "li",
-          null,
-          h("strong", null, formatInt(meta.totals.changes_all_time)),
-          meta.totals.changes_all_time === 1 ? " change documented" : " changes documented",
-        ),
-        h("li", null, link("/evals", null, "Every AI summary fact-checked against the record")),
-      ),
-    ),
-    section(
-      "collections",
-      "Collections",
-      h("ul", { class: "cards" }, meta.collections.map((c) => collectionCard(c, meta.recent_window_days))),
-      h(
-        "p",
-        { class: "section-note browse-more" },
-        "Or browse ",
-        link("/drugs", null, "by drug"),
-        ", from semaglutide and tirzepatide to inclisiran, with every tracked trial of each.",
-      ),
-      h(
-        "aside",
-        { class: "find-cta", "aria-label": "Find a trial" },
-        h(
-          "div",
-          { class: "find-cta-text" },
-          h("p", { class: "find-cta-title" }, "Looking for a trial to join?"),
-          h(
-            "p",
-            null,
-            "Search the trials in these areas that are recruiting now or not open yet, by where you live, your age and what is being tested.",
-          ),
-        ),
-        link("/find", { class: "button button-primary" }, "Find a trial near you"),
-      ),
-      h(
-        "p",
-        { class: "section-note clinician-link" },
-        h("strong", null, "Clinical professional? "),
-        link("/clinicians", null, "Refer patients with the clinician view, or find trials still adding sites"),
-        ".",
-      ),
-    ),
-    section(
-      "changes",
-      "Latest changes",
-      feed.length
-        ? [
-            h(
-              "p",
-              { class: "section-note" },
-              `The ${plural(feed.length, "most recent change")} across all collections, out of ${formatInt(meta.totals.changes_all_time)} recorded since ${formatDate(since)}. `,
-              h("a", { href: "/data/feeds/all.xml", type: "application/rss+xml" }, "RSS feed"),
-              " · ",
-              link("/following", null, "Follow single trials"),
-            ),
-            h(
-              "ul",
-              { class: "changes" },
-              feed.map(({ event, collections }) =>
-                changeItem({
-                  change: event,
-                  trial: { nctId: event.nct_id, title: event.brief_title },
-                  collections: collections.flatMap((id) => byId.get(id) ?? []),
-                }),
-              ),
-            ),
-          ]
-        : emptyState(
-            "No changes recorded yet",
-            `Tracking started on ${formatDate(since)} with ${formatInt(meta.totals.trials)} trials. Each day's copy of the registry is compared with the one before, and anything that changed will be listed here.`,
-          ),
-    ),
+    { class: "home" },
+    hero(meta, plot),
+    band("paper", { class: "day-band" }, list),
+    near(home, areas),
+    h("div", { class: "conditions" }, areas.map((area) => condition(area, home, meta.recent_window_days, scale))),
+    drugIndex(drugs.drugs, areas),
+    aiSection(home, areas),
   );
-  return { title: APP_NAME, node };
+  return { title: APP_NAME, node, tone: "field" };
 }

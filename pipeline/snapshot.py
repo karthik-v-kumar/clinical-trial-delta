@@ -18,8 +18,9 @@ Because unchanged trials share record files across days, the store grows only
 by what actually changed; at ~6k trials a full copy per day would add ~46 MB
 to git every day.
 
-The ClinicalTrials.gov API has no history endpoint, so this store is the only
-history of the registry that exists for our watchlist.
+The public ClinicalTrials.gov API serves only the current record (its website
+shows history one study at a time), so this store is the history the differ
+compares.
 """
 
 from __future__ import annotations
