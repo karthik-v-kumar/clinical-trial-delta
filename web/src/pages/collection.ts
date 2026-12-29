@@ -13,7 +13,7 @@ import { openSpots } from "../map";
 import { nearMap } from "../near";
 import { trialField, trialFieldSoon, trialTable } from "../trials";
 import type { Collection, Meta } from "../types";
-import { areasIn, band } from "../ui";
+import { areasIn, areaTitle, band } from "../ui";
 
 function definition(collection: Collection): HTMLElement {
   const sum = collection.queries.reduce((total, q) => total + q.matched, 0);
@@ -91,7 +91,7 @@ export async function collectionPage(meta: Meta, id: string): Promise<Page> {
       h(
         "div",
         { class: "opening-text" },
-        h("h1", null, name),
+        h("h1", null, areaTitle(name)),
         h("p", { class: "lead" }, area.why_it_matters),
         link(`/find?area=${encodeURIComponent(id)}`, { class: "button button-main" }, "Find one to join"),
         area.partial ? h("p", null, "Some searches could not be refreshed on the last run, so some trials show the previous day's record.") : null,

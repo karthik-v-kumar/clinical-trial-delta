@@ -89,7 +89,8 @@ same work here: it is quiet, and coral, blue and yellow stand out on it.
   longest word (`lettersOf()` sets `--letters`, and the heading reads it in
   container units), because "Semaglutid-e" on a laptop is a mistake. A short
   hyphenated word stays whole too (`headline()`): "High-risk", never "High-" and
-  "risk".
+  "risk". Codes such as "GLP-1" and "DPP-4" stay whole everywhere, because browsers
+  break them after the hyphen (`h()` in `web/src/dom.ts` does it).
 - Dates and short facts never break across lines: `dotted()` breaks only after a
   dot.
 

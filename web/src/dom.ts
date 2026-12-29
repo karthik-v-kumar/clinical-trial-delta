@@ -21,12 +21,35 @@ function applyAttrs(el: Element, attrs: Attrs | null | undefined): void {
   }
 }
 
-function append(el: Element | DocumentFragment, children: Child[]): void {
+/** "GLP-1", "DPP-4", "COVID-19": a browser would break these after the hyphen. */
+const CODE = /\b([A-Za-z]\w{1,5}-\d{1,2})\b/;
+/** Elements that hold bare text only. */
+const PLAIN = new Set(["option", "title", "textarea"]);
+
+/**
+ * Text, with each code held on one line. The wrappers have names of their own, so
+ * no style meant for a span reaches them, and the text stays one child of its
+ * parent, so a button or tag that lays out its children still sees one label.
+ */
+function appendText(el: Element | DocumentFragment, text: string, plain: boolean): void {
+  const parts = plain || !text.includes("-") ? [text] : text.split(CODE);
+  if (parts.length === 1) {
+    el.appendChild(document.createTextNode(text));
+    return;
+  }
+  const run = el.appendChild(document.createElement("text-run"));
+  parts.forEach((part, i) => {
+    if (i % 2) run.appendChild(document.createElement("keep-whole")).append(part);
+    else run.append(part);
+  });
+}
+
+function append(el: Element | DocumentFragment, children: Child[], plain = false): void {
   for (const child of children) {
     if (child === null || child === undefined || child === false) continue;
-    if (Array.isArray(child)) append(el, child);
+    if (Array.isArray(child)) append(el, child, plain);
     else if (child instanceof Node) el.appendChild(child);
-    else el.appendChild(document.createTextNode(String(child)));
+    else appendText(el, String(child), plain);
   }
 }
 
@@ -37,14 +60,14 @@ export function h<K extends keyof HTMLElementTagNameMap>(
 ): HTMLElementTagNameMap[K] {
   const el = document.createElement(tag);
   applyAttrs(el, attrs);
-  append(el, children);
+  append(el, children, PLAIN.has(tag));
   return el;
 }
 
 export function svg(tag: string, attrs?: Attrs | null, ...children: Child[]): SVGElement {
   const el = document.createElementNS(SVG_NS, tag);
   applyAttrs(el, attrs);
-  append(el, children);
+  append(el, children, true);
   return el;
 }
 

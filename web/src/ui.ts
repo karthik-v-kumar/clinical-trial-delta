@@ -108,6 +108,9 @@ export const lettersOf = (text: string): string =>
 export const headline = (text: string): Child =>
   text.split(/(\s+)/).map((word) => (word.length <= WHOLE && JOINED.test(word) ? h("span", { class: "keep" }, word) : word));
 
+/** A condition's name as a headline: a line may start with "&" but never end on it. */
+export const areaTitle = (name: string): string => name.replace("& ", "&\u00a0");
+
 /** Holds the screen in the site's green until a page that takes a while is ready. */
 export function loading(): HTMLElement {
   return h("section", { class: "band tone-field page-loading" }, h("div", { class: "wrap" }, h("p", { class: "loading", role: "status" }, "Loading…")));

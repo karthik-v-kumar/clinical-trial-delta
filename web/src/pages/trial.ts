@@ -478,7 +478,7 @@ function recordSection(trial: Trial, meta: Meta, since: string, tone: Tone): HTM
         trial.history.length ? "" : `No tracked change since ${longDay(since, "")}, when daily comparison began.`,
       ),
     ),
-    h("p", null, external(trial.registry_url, { class: "button" }, `Open ${trial.nct_id} on ClinicalTrials.gov`)),
+    h("p", null, external(trial.registry_url, { class: "button" }, "Open it on ClinicalTrials.gov")),
   );
 }
 

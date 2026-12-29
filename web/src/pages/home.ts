@@ -14,7 +14,7 @@ import { nearMap } from "../near";
 import { summarySquares } from "../squares";
 import { phaseDots } from "../trials";
 import type { CollectionSummary, DrugEntry, HomeFile, Meta } from "../types";
-import { areasIn, band } from "../ui";
+import { areasIn, areaTitle, band } from "../ui";
 
 const DRUGS_SHOWN = 14;
 
@@ -62,7 +62,7 @@ function condition(area: CollectionSummary, home: HomeFile, days: number, scale:
   return h(
     "section",
     { class: "condition tone-area", style: `--area:${area.accent}`, "aria-labelledby": `area-${area.id}` },
-    h("h2", { id: `area-${area.id}` }, link(`/c/${area.id}`, null, area.name)),
+    h("h2", { id: `area-${area.id}` }, link(`/c/${area.id}`, null, areaTitle(area.name))),
     h("p", { class: "condition-why" }, area.why_it_matters),
     h(
       "div",
