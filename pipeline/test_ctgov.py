@@ -138,7 +138,7 @@ def test_retries_server_errors_and_rate_limits():
     c = Client(transport=t, min_interval=0, sleep=delays.append)
     assert c.version()["apiVersion"] == "2.0.5"
     assert c.requests_made == 3
-    assert 7 <= delays[1] < 8  # honoured Retry-After
+    assert 7 <= delays[1] < 8  # honored Retry-After
 
 
 def test_client_errors_fail_fast():

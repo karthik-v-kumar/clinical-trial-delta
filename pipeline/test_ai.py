@@ -110,7 +110,7 @@ def test_short_rate_limit_waits_and_retries():
     assert 21 in waits
 
 
-def test_retry_delay_in_the_error_body_is_honoured():
+def test_retry_delay_in_the_error_body_is_honored():
     waits = []
     body = {"error": {"code": 429, "details": [{"retryDelay": "12s"}]}}
     c = client([(429, body, {}), (200, {"x": 1}, {})])

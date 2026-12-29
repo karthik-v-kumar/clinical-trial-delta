@@ -19,7 +19,7 @@ decoration that does not stand for something in the registry.
 
 1. **Type.** Archivo, widened to about 112% and set heavy, for headlines.
    Atkinson Hyperlegible Next for everything you read.
-2. **Color.** One theatre green ground. Three bright colors that each mean one
+2. **Color.** One surgical green ground. Three bright colors that each mean one
    condition and nothing else.
 3. **Avoid** the old look of this site (serif journal, hairlines, boxed stats)
    and the look every generated site has (card grids, small caps labels over
@@ -27,7 +27,7 @@ decoration that does not stand for something in the registry.
    and heavy type with the calm of an institution.
 4. **Claim.** "Version history for the clinical trial registry."
 5. **Asset.** The history itself: every change since November 9, 2026, drawn one
-   by one, each of which opens the trial it happened to.
+   by one, each of which leads to the trial it happened to.
 
 ### Where it comes from
 

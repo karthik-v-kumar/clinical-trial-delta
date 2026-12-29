@@ -164,9 +164,12 @@ You can edit it without touching any code:
 A collection's trials are all the trials its searches return, with duplicates
 removed. Each search maps one-to-one to a search on clinicaltrials.gov/search:
 the Condition, Intervention and Sponsor boxes plus the "Interventional" filter.
-Every run reconciles our counts against the website's. When you edit a
-collection's searches, that collection is re-baselined on the next run, so trials
-that match only because of the edit are not reported as "new trials".
+Every run checks our counts against the registry's API. It also compares them with
+the website's own search, which has refused this lookup since December 4, 2026
+(`web_error` in `data/reconciliation.json`).
+
+When you edit a collection's searches, that collection is re-baselined on the next
+run, so trials that match only because of the edit are not reported as "new trials".
 
 ## Data files
 
