@@ -1,41 +1,36 @@
 {
   "schema_version": 1,
   "app": "Clinical Trial Delta",
-  "snapshot_date": "2026-12-28",
+  "snapshot_date": "2026-12-29",
   "tracking_since": "2026-11-09",
-  "generated_at": "2026-12-29T07:30:26-08:00",
+  "generated_at": "2026-12-29T14:50:48-08:00",
   "run": {
     "mode": "daily",
-    "started_at": "2026-12-28T17:16:19-08:00",
-    "finished_at": "2026-12-28T17:16:42-08:00",
-    "compared_against": "2026-12-27",
+    "started_at": "2026-12-29T14:50:26-08:00",
+    "finished_at": "2026-12-29T14:50:48-08:00",
+    "compared_against": "2026-12-28",
     "baseline": false,
     "partial": false,
     "failed_queries": {},
     "records_kept_from_previous": [],
     "records_skipped": [],
-    "events_detected": 63,
-    "records_changed": 33,
+    "events_detected": 42,
+    "records_changed": 26,
     "rebaselined_collections": [],
     "left_watchlist": {},
     "api_requests": 13,
     "warnings": []
   },
-  "rebuild": {
-    "mode": "rebuild",
-    "started_at": "2026-12-29T07:30:13-08:00",
-    "finished_at": "2026-12-29T07:30:26-08:00"
-  },
   "source": {
     "name": "ClinicalTrials.gov API v2",
     "url": "https://clinicaltrials.gov/api/v2",
     "api_version": "2.0.5",
-    "data_timestamp": "2026-12-28T10:00:05"
+    "data_timestamp": "2026-12-29T10:00:05"
   },
   "totals": {
-    "trials": 6269,
-    "events_all_time": 963,
-    "changes_all_time": 886
+    "trials": 6271,
+    "events_all_time": 1005,
+    "changes_all_time": 922
   },
   "recent_window_days": 7,
   "collections": [
@@ -45,9 +40,9 @@
       "why_it_matters": "GLP-1 medicines such as semaglutide and tirzepatide changed how obesity is treated, and the next wave of these drugs is in trials now.",
       "accent": "#ff7f69",
       "partial": false,
-      "trial_count": 1138,
-      "recruiting_count": 260,
-      "changes_recent": 44
+      "trial_count": 1140,
+      "recruiting_count": 261,
+      "changes_recent": 37
     },
     {
       "id": "type-2-diabetes",
@@ -57,7 +52,7 @@
       "partial": false,
       "trial_count": 4212,
       "recruiting_count": 201,
-      "changes_recent": 69
+      "changes_recent": 56
     },
     {
       "id": "cholesterol-lipids",
@@ -67,7 +62,7 @@
       "partial": false,
       "trial_count": 1088,
       "recruiting_count": 51,
-      "changes_recent": 16
+      "changes_recent": 12
     }
   ],
   "queries": [
@@ -75,8 +70,8 @@
       "id": "glp1-obesity-drugs",
       "collection": "glp1-obesity",
       "label": "Obesity or overweight, testing a GLP-1 medicine",
-      "matched": 927,
-      "registry_count": 927,
+      "matched": 928,
+      "registry_count": 928,
       "failed": false,
       "web_url": "https://clinicaltrials.gov/search?cond=Obesity%20OR%20Overweight&intr=semaglutide%20OR%20tirzepatide%20OR%20retatrutide%20OR%20orforglipron%20OR%20%22GLP-1%22%20OR%20%22glucagon-like%20peptide-1%22%20OR%20%22GLP-1%20receptor%20agonist%22%20OR%20liraglutide%20OR%20dulaglutide%20OR%20exenatide%20OR%20lixisenatide%20OR%20albiglutide&aggFilters=studyType%3Aint"
     },
@@ -84,8 +79,8 @@
       "id": "glp1-obesity-sponsors",
       "collection": "glp1-obesity",
       "label": "Obesity or overweight, run by a sponsor of note",
-      "matched": 458,
-      "registry_count": 458,
+      "matched": 459,
+      "registry_count": 459,
       "failed": false,
       "web_url": "https://clinicaltrials.gov/search?cond=Obesity%20OR%20Overweight&spons=%22Novo%20Nordisk%22%20OR%20%22Eli%20Lilly%22%20OR%20Amgen%20OR%20Viking%20OR%20Roche&aggFilters=studyType%3Aint"
     },

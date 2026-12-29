@@ -1072,21 +1072,21 @@
   },
   {
    "facility": "Research Site",
-   "city": "Jakarta",
-   "state": "DKI Jakarta",
-   "country": "Indonesia",
-   "status": null,
-   "lat": -6.21462,
-   "lon": 106.84513
-  },
-  {
-   "facility": "Research Site",
    "city": "Malang",
    "state": "East Java",
    "country": "Indonesia",
    "status": null,
    "lat": -7.9797,
    "lon": 112.6304
+  },
+  {
+   "facility": "Research Site",
+   "city": "Jakarta",
+   "state": "Jakarta Special Capital Region",
+   "country": "Indonesia",
+   "status": null,
+   "lat": -6.21462,
+   "lon": 106.84513
   },
   {
    "facility": "Research Site",
@@ -1450,7 +1450,7 @@
   }
  ],
  "registry_url": "https://clinicaltrials.gov/study/NCT00261352",
- "content_hash": "8ad54be0c2a0abbc",
+ "content_hash": "4c8514e8736b2a25",
  "collections": [
   "type-2-diabetes"
  ],
@@ -1509,5 +1509,50 @@
   "notes": []
  },
  "in_watchlist": true,
- "history": []
+ "history": [
+  {
+   "change_id": "3ca507387a5798e2",
+   "type": "site_added",
+   "field": "sites",
+   "old_value": null,
+   "new_value": [
+    {
+     "facility": "Research Site",
+     "city": "Jakarta",
+     "state": "Jakarta Special Capital Region",
+     "country": "Indonesia"
+    }
+   ],
+   "detected_date": "2026-12-29",
+   "context": {
+    "site_count_before": 152,
+    "site_count_after": 152
+   },
+   "collections": [
+    "type-2-diabetes"
+   ]
+  },
+  {
+   "change_id": "a35eee73107b1a07",
+   "type": "site_removed",
+   "field": "sites",
+   "old_value": [
+    {
+     "facility": "Research Site",
+     "city": "Jakarta",
+     "state": "DKI Jakarta",
+     "country": "Indonesia"
+    }
+   ],
+   "new_value": null,
+   "detected_date": "2026-12-29",
+   "context": {
+    "site_count_before": 152,
+    "site_count_after": 152
+   },
+   "collections": [
+    "type-2-diabetes"
+   ]
+  }
+ ]
 }
