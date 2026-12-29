@@ -35,7 +35,7 @@ import { worldMap, type Spot } from "../map";
 import { openDot } from "../marks";
 import { mapHeight, whenNear } from "../near";
 import type { AISummary, Checklist, CollectionSummary, DrugEntry, Enrollment, HistoryEntry, Meta, Site, Trial } from "../types";
-import { areasIn, band, details, lettersOf, phaseWords, statusWords } from "../ui";
+import { areasIn, band, details, headline, lettersOf, phaseWords, statusWords } from "../ui";
 import { drugsIn } from "./drugs";
 
 /** Countries whose sites are listed without opening them. */
@@ -86,7 +86,7 @@ function opening(trial: Trial, meta: Meta, areas: CollectionSummary[]): HTMLElem
     h(
       "div",
       { class: "wrap" },
-      h("h1", { class: title.length > 120 ? "title-long" : title.length > 60 ? "title-medium" : "title-short", style: lettersOf(title) }, title),
+      h("h1", { class: title.length > 120 ? "title-long" : title.length > 60 ? "title-medium" : "title-short", style: lettersOf(title) }, headline(title)),
       h(
         "p",
         { class: "trial-line" },

@@ -63,13 +63,17 @@ export function link(href: string, attrs: Attrs | null, ...children: Child[]): H
   return h("a", { href, ...attrs }, ...children);
 }
 
-/** External link that opens in a new tab and says so. */
+/**
+ * External link that opens in a new tab and says so. Its arrow is drawn: neither
+ * font has that character, and an iPhone may show an emoji in its place. The word
+ * joiner before it keeps the arrow on the last word's line.
+ */
 export function external(href: string, attrs: Attrs | null, ...children: Child[]): HTMLAnchorElement {
   return h(
     "a",
     { href, target: "_blank", rel: "noopener noreferrer", ...attrs },
     ...children,
-    h("span", { class: "ext", "aria-hidden": "true" }, "↗"),
+    h("span", { class: "ext", "aria-hidden": "true" }, "\u2060", svg("svg", { viewBox: "0 0 10 10", focusable: "false" }, svg("path", { d: "M1.2 8.8 8.6 1.4M3 1.4h5.6V7" }))),
     h("span", { class: "sr-only" }, " (opens in a new tab)"),
   );
 }

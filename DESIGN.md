@@ -87,7 +87,9 @@ same work here: it is quiet, and coral, blue and yellow stand out on it.
   80 px.
 - **No word is ever split.** A drug's name or a trial's title is sized from its
   longest word (`lettersOf()` sets `--letters`, and the heading reads it in
-  container units), because "Semaglutid-e" on a laptop is a mistake.
+  container units), because "Semaglutid-e" on a laptop is a mistake. A short
+  hyphenated word stays whole too (`headline()`): "High-risk", never "High-" and
+  "risk".
 - Dates and short facts never break across lines: `dotted()` breaks only after a
   dot.
 
@@ -102,7 +104,9 @@ same work here: it is quiet, and coral, blue and yellow stand out on it.
 
 Two bars (＝) mean a planned number or date became the actual one, unchanged, or
 that a date was filled in for the first time.
-The marks are drawn in `web/src/marks.ts` and never typed as characters. The same
+The marks are drawn in `web/src/marks.ts` and never typed as characters. So is the
+arrow on a link that leaves the site (`external()`): neither font has that
+character, and an iPhone may show an emoji in its place. The same
 mark appears in the history plot, in every list of changes, on a trial's own
 timeline, and in the legend in the footer. Definitions: `web/src/notation.ts`.
 

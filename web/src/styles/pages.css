@@ -18,6 +18,12 @@
 .hero-line .lead {
   color: var(--fg-2);
 }
+/* Under the button, the plot's first label needs room, or it reads as the button's caption. */
+@media (max-width: 899px) {
+  .hero-line {
+    margin-bottom: var(--s-6);
+  }
+}
 .day-band {
   padding-block: clamp(36px, 4.5vw, 64px) var(--s-7);
 }

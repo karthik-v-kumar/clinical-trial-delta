@@ -25,7 +25,7 @@ import {
 } from "../format";
 import { openDot } from "../marks";
 import type { Meta } from "../types";
-import { band, lettersOf } from "../ui";
+import { band, headline, lettersOf } from "../ui";
 
 /** General questions, in the spirit of ClinicalTrials.gov's own guidance for people considering a study. */
 const QUESTIONS = [
@@ -75,7 +75,7 @@ export async function printPage(meta: Meta, nctId: string): Promise<Page> {
         "header",
         { class: "sheet-head" },
         h("p", { class: "sheet-for" }, "A clinical trial to discuss with your doctor"),
-        h("h1", { style: lettersOf(trial.brief_title ?? trial.nct_id) }, trial.brief_title ?? trial.nct_id),
+        h("h1", { style: lettersOf(trial.brief_title ?? trial.nct_id) }, headline(trial.brief_title ?? trial.nct_id)),
         h("p", null, h("strong", null, trial.nct_id), ` ${trial.registry_url}`),
       ),
       h(

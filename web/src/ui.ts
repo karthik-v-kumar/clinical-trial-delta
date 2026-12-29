@@ -96,8 +96,17 @@ export function dotted(facts: (string | null | undefined | false)[]): Child {
   });
 }
 
-/** The length of the longest word, for CSS to size a headline that no word is ever split in. A line may break at a hyphen or slash. */
-export const lettersOf = (text: string): string => `--letters:${Math.max(6, ...text.split(/[\s\-–—/]+/).map((word) => word.length))}`;
+/** "High-risk" and "Double-blind" stay on one line of a headline. Only a longer word may break, at its hyphen or slash. */
+const WHOLE = 13;
+const JOINED = /[-–—/]/;
+
+/** The length of the longest unbroken word, for CSS to size a headline that no word is ever split in. */
+export const lettersOf = (text: string): string =>
+  `--letters:${Math.max(6, ...text.split(/\s+/).flatMap((word) => (word.length <= WHOLE ? word.length : word.split(JOINED).map((part) => part.length))))}`;
+
+/** A headline's text, with each short hyphenated word held together. */
+export const headline = (text: string): Child =>
+  text.split(/(\s+)/).map((word) => (word.length <= WHOLE && JOINED.test(word) ? h("span", { class: "keep" }, word) : word));
 
 /** Holds the screen in the site's green until a page that takes a while is ready. */
 export function loading(): HTMLElement {
