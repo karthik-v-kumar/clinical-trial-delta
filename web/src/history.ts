@@ -294,15 +294,17 @@ export function historyExplorer(options: HistoryOptions): { plot: HTMLElement; l
         lens.setAttribute("fill", colorOf(entry.mask));
       }
     }
-    // The flag names the day, over its column and inside the picture.
+    // The flag names the day. It stays inside the picture, over its own column and over any
+    // taller neighbor it would otherwise cover: every mark is a real change, so none is hidden.
     const text = `${shortDay(column.day.date)}: ${column.day.marks.length}`;
     const w = text.length * 7.6 + 18;
     const total = Number(picture.getAttribute("width"));
     const x = Math.max(0, Math.min(column.x + inner / 2 - w / 2, total - w));
-    const top = HEAD + height - Math.ceil(column.day.marks.length / perRow) * pitch - 32;
+    const beneath = columns.filter((c) => c.x < x + w + 4 && c.x + inner > x - 4).map((c) => c.day.marks.length);
+    const y = Math.max(0, HEAD + height - Math.ceil(Math.max(...beneath) / perRow) * pitch - 32);
     flag.append(
-      svg("rect", { x, y: Math.max(0, top), width: w, height: 24 }),
-      svg("text", { x: x + w / 2, y: Math.max(0, top) + 17, "text-anchor": "middle" }, text),
+      svg("rect", { x, y, width: w, height: 24 }),
+      svg("text", { x: x + w / 2, y: y + 17, "text-anchor": "middle" }, text),
     );
   };
 
