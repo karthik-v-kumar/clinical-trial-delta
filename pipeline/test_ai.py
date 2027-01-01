@@ -275,6 +275,23 @@ def test_summary_assertions_catch_wrong_facts(record, change, problem):
     assert any(problem in p for p in problems), problems
 
 
+def test_an_institution_is_not_called_the_sponsor_of_its_investigators_trial(record):
+    record = dict(record, lead_sponsor={"name": "An investigator at Example Hospital", "class": "OTHER"})
+    facts = {"phase": "Phase 2/3", "sponsor": "An investigator at Example Hospital", "enrollment": 600, "status": "Recruiting"}
+
+    def problems(ending: str) -> list[str]:
+        text = f"This study tests exampleglutide, a weekly shot, in adults with obesity. {ending}"
+        return assert_summary(record, good_summary(record, facts=facts, summary=text))
+
+    assert problems("It is sponsored by an investigator at Example Hospital.") == []
+    assert problems("Researchers at Example Hospital want to see who loses weight.") == []
+    assert problems("The sponsor has closed it. Example Hospital was one of the sites.") == []
+    for wrong in ("Example Hospital is the sponsor.", "It is sponsored by Example Hospital."):
+        assert problems(wrong) == [
+            "summary calls 'Example Hospital' the sponsor but the record's sponsor is 'An investigator at Example Hospital'"
+        ]
+
+
 def test_phase_mentions_in_words_are_checked(record):
     ok = good_summary(
         record, summary="This Phase II/III study tests exampleglutide, a weekly shot, in adults with obesity."

@@ -39,6 +39,8 @@ def _str_list(values) -> list[str]:
 # sponsor or collaborator, and some of them name themselves as the place where it runs.
 # Those names stop here, before anything is saved.
 
+INVESTIGATOR_AT = "An investigator at "  # then the institution
+
 _ORGANIZATION_WORD = re.compile(
     r"universi|hospital|hôpital|klini|clinic|pharma|health|institut"  # also inside a longer word
     r"|\b(?:univ|academ|agenc|alliance|as+ocia|board|bureau|cent(?:er|re|ro|rum)s?\b|colleg|company\b|consorti|corporat"
@@ -111,7 +113,7 @@ def _lead_sponsor(module: dict) -> tuple[dict | None, str | None]:
         return {"name": name, "class": kind}, None
     where = _text(party.get("investigatorAffiliation"))
     known = where and not _is_them(where, name)
-    return {"name": f"An investigator at {where}" if known else "An individual", "class": kind}, name
+    return {"name": f"{INVESTIGATOR_AT}{where}" if known else "An individual", "class": kind}, name
 
 
 def split_collaborators(module: dict) -> tuple[list[str], int]:

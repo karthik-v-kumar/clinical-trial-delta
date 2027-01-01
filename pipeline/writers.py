@@ -1499,6 +1499,11 @@ def write_summary(data_dir: Path, summary: dict) -> bool:
     return write_json(data_dir / "summaries" / f"{summary['nct_id']}.json", publish(body, SUMMARY_FIELDS))
 
 
+def withdraw_summary(data_dir: Path, nct_id: str) -> None:
+    """Take a published summary down. The trial page shows the sponsor's own words instead."""
+    (data_dir / "summaries" / f"{nct_id}.json").unlink(missing_ok=True)
+
+
 def write_rejected_summaries(data_dir: Path, rejected: dict[str, dict]) -> bool:
     rows = [publish(r, REJECTED_FIELDS) for _, r in sorted(rejected.items())]
     return write_json(

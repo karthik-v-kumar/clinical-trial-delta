@@ -30,7 +30,13 @@ from .llm import LLMClient, LLMConfig, LLMError, LLMUnavailable
 from .normalize import content_hash
 from .run import DATA_DIR
 from .snapshot import SnapshotStore
-from .writers import read_summaries, write_rejected_summaries, write_summary, write_summary_index
+from .writers import (
+    read_summaries,
+    withdraw_summary,
+    write_rejected_summaries,
+    write_summary,
+    write_summary_index,
+)
 
 DEFAULT_BUDGET = 100  # requests per run (SUMMARY_BUDGET); leaves room for the evals on a free tier
 MAX_CONSECUTIVE_ERRORS = 3  # a provider that keeps failing is not retried 100 times
@@ -39,7 +45,8 @@ OPEN_STATUSES = {"RECRUITING", "NOT_YET_RECRUITING", "ENROLLING_BY_INVITATION", 
 
 def plan(trials: dict[str, dict], summaries: dict[str, dict], rejected: dict[str, dict], model: str) -> dict:
     """Which trials need a summary, in the order to do them."""
-    changed, missing_open, missing_rest, current, blocked = [], [], [], 0, 0
+    changed, failing, missing_open, missing_rest, current, blocked = [], [], [], [], 0, 0
+    known_ids = set(trials)
     for nct, record in trials.items():
         digest = content_hash(record)
         existing = summaries.get(nct)
@@ -48,8 +55,10 @@ def plan(trials: dict[str, dict], summaries: dict[str, dict], rejected: dict[str
             and existing.get("content_hash") == digest
             and existing.get("prompt_version") == SUMMARY_PROMPT_VERSION
         ):
-            current += 1
-            continue
+            if not assert_summary(record, existing, known_ids):
+                current += 1
+                continue
+            failing.append(nct)  # published before a check that it does not pass was added
         failed = rejected.get(nct)
         if (
             failed
@@ -78,6 +87,7 @@ def plan(trials: dict[str, dict], summaries: dict[str, dict], rejected: dict[str
         "order": order,
         "current": current,
         "changed": len(changed),
+        "failing": failing,
         "missing": len(missing_open) + len(missing_rest),
         "rejected_unchanged": blocked,
     }
@@ -122,6 +132,9 @@ def run(
     if dry_run:
         report["status"] = "dry_run"
         return report
+    for nct in work["failing"]:
+        withdraw_summary(data_dir, nct)
+        log(f"  {nct}: withdrawn, since it does not pass the checks")
     if not config.configured:
         report["stopped_because"] = config.not_configured_reason
         log(f"Not run: {report['stopped_because']}.")

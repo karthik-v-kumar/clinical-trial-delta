@@ -208,6 +208,20 @@ def test_summarizer_rejects_and_does_not_retry_unchanged(data_dir, day2):
     assert plan["rejected_unchanged"] == 2
 
 
+def test_a_published_summary_that_fails_a_newer_check_is_withdrawn_and_redone(data_dir):
+    summarize.run(data_dir, config=FakeClient().config, client=FakeClient(), budget=100, log=lambda *a: None)
+    path = sorted((data_dir / "summaries").glob("NCT*.json"))[0]
+    good = read(path)
+    path.write_text(json.dumps(dict(good, summary="Too short.")), encoding="utf-8")
+    fake = FakeClient()
+    report = summarize.run(data_dir, config=fake.config, client=fake, budget=100, log=lambda *a: None)
+    assert report["written"] == 1 and read(path)["summary"] == good["summary"]
+
+    path.write_text(json.dumps(dict(good, summary="Too short.")), encoding="utf-8")
+    summarize.run(data_dir, config=LLMConfig(api_key=None), log=lambda *a: None)
+    assert not path.exists()  # taken down even when it cannot be rewritten today
+
+
 def test_summarizer_without_a_provider_does_nothing(data_dir):
     report = summarize.run(data_dir, config=LLMConfig(api_key=None), log=lambda *a: None)
     assert report["status"] == "not_run" and not list((data_dir / "summaries").glob("NCT*.json"))

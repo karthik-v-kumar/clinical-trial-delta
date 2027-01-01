@@ -15,6 +15,7 @@ import json
 import re
 
 from .llm import MAX_INPUT_CHARS, LLMClient, LLMError
+from .normalize import INVESTIGATOR_AT
 
 # Replies are short; the cap is generous because "thinking" models spend part of it
 # on reasoning before they answer, and a reply cut off mid-JSON is unusable.
@@ -256,6 +257,18 @@ def check_citations(text: str, known_ids: set[str] | None) -> list[str]:
     return problems
 
 
+def _place_called_sponsor(sponsor: str | None, text: str) -> str | None:
+    """The institution, where the text calls it the sponsor of a trial that one of its investigators sponsors."""
+    place = (sponsor or "").removeprefix(INVESTIGATOR_AT)
+    if not sponsor or place == sponsor:
+        return None
+    mention = re.compile(rf"(investigator at )?{re.escape(place)}", re.IGNORECASE)
+    for sentence in re.split(r"(?<=[.!?])\s+(?=[A-Z])", text):
+        if re.search(r"\bsponsor", sentence, re.IGNORECASE) and any(not m.group(1) for m in mention.finditer(sentence)):
+            return place
+    return None
+
+
 def assert_summary(record: dict, output: dict, known_ids: set[str] | None = None) -> list[str]:
     """Every problem with a summary; an empty list means it passes."""
     problems: list[str] = []
@@ -283,6 +296,9 @@ def assert_summary(record: dict, output: dict, known_ids: set[str] | None = None
         )
 
     # The prose must agree with the record too, not just the declared facts.
+    place = _place_called_sponsor(expected["sponsor"], summary)
+    if place:
+        problems.append(f"summary calls {place!r} the sponsor but the record's sponsor is {expected['sponsor']!r}")
     allowed = _phase_numbers(expected["phase"])
     for mention in _PHASE_MENTION.findall(summary):
         numbers = {_ROMAN.get(part.upper(), part) for part in re.findall(r"[1-4]|IV|I{1,3}", mention, re.IGNORECASE)}

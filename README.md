@@ -116,8 +116,10 @@ registry record; verify on ClinicalTrials.gov".
   sent to the site.
 - **Checks before publishing:** the summary's phase, sponsor, enrollment and
   status must match the record exactly, any phase or head count in the prose must
-  agree, and any NCT number cited must exist. Failures are not published; they
-  show on the AI checks page (`/evals`).
+  agree, an investigator's institution must not be called the sponsor, and any
+  NCT number cited must exist. Failures are not published; they show on the AI
+  checks page (`/evals`). A published summary that fails a check added later is
+  withdrawn and written again.
 - **Evals** (`python -m pipeline.evals`, every refresh): 30 hand-written cases in
   `evals/golden.json` (summary faithfulness, eligibility parsing, refusal and
   grounding), free automatic checks, and an AI judge that scores faithfulness and

@@ -443,7 +443,7 @@ export async function evalsPage(): Promise<Page> {
         "div",
         { class: "about-columns" },
         h("p", null, h("strong", null, "Where AI is used."), " Only in the plain-language summaries, and in the test questions on this page. The eligibility checklists, the search and every change on this site come from fixed rules."),
-        h("p", null, h("strong", null, "Before publishing."), " If one of the four facts differs from the record, or the text gives another phase or head count, the summary is rejected and never shown."),
+        h("p", null, h("strong", null, "Before publishing."), " If one of the four facts differs from the record, or the text gives another phase or head count or calls a researcher's institution the sponsor, the summary is rejected and never shown."),
         h("p", null, h("strong", null, "When it runs."), ` During the daily refresh, never when someone opens a page. The last run was on ${formatDate(run.date)}.`),
         h("p", null, h("strong", null, "Models."), run.model ? ` ${modelWords(run.model, run.provider)} writes, ${run.judge_model ?? "no model"} judges. The summary prompt is version ${run.prompt_versions["summary"] ?? "not recorded"}.` : " None was set up for the last run, so it wrote and judged nothing."),
         h("p", null, h("strong", null, "What it does not show."), ` ${plural(run.golden_cases, "case")} is a small set. It catches wrong facts and made-up answers, not every awkward sentence.`),
