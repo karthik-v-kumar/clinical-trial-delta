@@ -14,6 +14,7 @@ import { followButton } from "../follow";
 import {
   allocationLabel,
   armTypeLabel,
+  DOCTORS_OFFICE,
   formatDate,
   formatInt,
   interventionTypeLabel,
@@ -434,6 +435,9 @@ function sitesSection(trial: Trial, accent: string | undefined): HTMLElement {
       "div",
       { class: "wrap" },
       unplaced ? h("p", { class: "fine" }, `${plural(unplaced, "site")} ${unplaced === 1 ? "has" : "have"} no location in the registry, so ${unplaced === 1 ? "it is" : "they are"} listed but not on the map.`) : null,
+      sites.some((site) => site.facility === DOCTORS_OFFICE)
+        ? h("p", { class: "fine" }, "Doctors' names are left out here. They are in the ", external(trial.registry_url, {}, "official record"), ".")
+        : null,
       countries.length === 1 && open
         ? h("ul", { class: "site-list" }, sites.map(siteLine))
         : columns,

@@ -2,6 +2,7 @@ import json
 
 import pytest
 
+from pipeline.normalize import normalize_study
 from pipeline.snapshot import SnapshotCorruptError, SnapshotExistsError, SnapshotStore
 
 
@@ -49,6 +50,20 @@ def test_output_is_byte_deterministic(tmp_path, day1):
     a.write(day1)
     b.write(day1)
     assert a.manifest_path("2026-01-05").read_bytes() == b.manifest_path("2026-01-05").read_bytes()
+
+
+def test_an_older_record_with_doctors_names_reads_like_a_new_one(tmp_path, day1, raw_study):
+    """Otherwise every such site would count as removed and added again."""
+    places = ["Example Hospital", "Jane Example, MD", "Jane Example, MD, PA"]
+    raw_study["protocolSection"]["contactsLocationsModule"]["locations"] = [
+        {"facility": p, "city": "Lyon"} for p in places
+    ]
+    new = normalize_study(raw_study)
+    assert [s["facility"] for s in new["sites"]] == [None, "A doctor's office", "Example Hospital"]
+    day1.trials[new["nct_id"]] = dict(new, sites=[dict(new["sites"][0], facility=p) for p in places])
+    store = SnapshotStore(tmp_path)
+    store.write(day1)
+    assert store.read("2026-01-05").trials[new["nct_id"]] == new
 
 
 def test_detects_tampered_record(tmp_path, day1):

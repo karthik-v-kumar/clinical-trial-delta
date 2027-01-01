@@ -35,6 +35,7 @@ import { followButton } from "../follow";
 import {
   allocationLabel,
   daysBetween,
+  DOCTORS_OFFICE,
   formatDate,
   formatDateValue,
   formatEnrollment,
@@ -289,7 +290,7 @@ function institutions(trial: FinderTrial, filters: Filters): HTMLElement {
             return h(
               "li",
               null,
-              h("strong", { class: named ? null : "quiet" }, named ? site.facility : "Institution not named in the registry"),
+              h("strong", { class: named && site.facility !== DOCTORS_OFFICE ? null : "quiet" }, named ? site.facility : "Institution not named in the registry"),
               h(
                 "span",
                 { class: "quiet" },

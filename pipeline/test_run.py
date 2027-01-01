@@ -290,6 +290,15 @@ def test_rebuild_rewrites_site_files_without_fetching(tmp_path, registry):
     assert {p: p.read_bytes() for p in (tmp_path / "snapshots").rglob("*.json")} == snapshots_before
 
 
+def test_rebuild_writes_what_the_daily_run_wrote(tmp_path, registry):
+    day1, _ = registry
+    day1["lipids-drugs"].append(day1["t2d-drugs"][0])
+    run("daily", "2026-01-05", data_dir=tmp_path, client=FakeClient(day1), log=QUIET)
+    trial = read(tmp_path / "trials" / "NCT10000001.json")
+    assert trial["collections"] == ["glp1-obesity", "type-2-diabetes", "cholesterol-lipids"]  # the watchlist's order
+    assert run("rebuild", data_dir=tmp_path, log=QUIET)["trial_files"]["files_changed"] == 0
+
+
 def test_daily_run_after_a_rebuild_clears_the_rebuild_note(tmp_path, registry):
     day1, day2 = registry
     run("daily", "2026-01-05", data_dir=tmp_path, client=FakeClient(day1), log=QUIET)

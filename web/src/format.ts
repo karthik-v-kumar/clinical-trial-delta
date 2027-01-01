@@ -223,6 +223,11 @@ export function formatEnrollment(value: Enrollment | null | undefined): string {
   return `${plural(value.count, "person", "people")}${kind ? ` (${kind})` : ""}`;
 }
 
+// --- sites -------------------------------------------------------------------
+
+/** Stands in for a doctor's name where a study site goes by one (pipeline/people.py). */
+export const DOCTORS_OFFICE = "A doctor's office";
+
 // --- changes -----------------------------------------------------------------
 
 function placeName(site: SiteRef): string {

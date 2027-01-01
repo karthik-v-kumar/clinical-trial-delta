@@ -50,7 +50,7 @@ from .config import Watchlist
 from .diff import EVENT_TYPES
 from .eligibility import parse_criteria
 from .fetch.ctgov import API_BASE, registry_url, web_url
-from .normalize import SCHEMA_VERSION, content_hash
+from .normalize import SCHEMA_VERSION, content_hash, without_doctors
 from .snapshot import Snapshot
 
 APP_NAME = "Clinical Trial Delta"
@@ -378,11 +378,20 @@ def sponsor_matcher(names: tuple[str, ...]):
     return match
 
 
+def _say_the_same(a: str, b: str) -> bool:
+    """Whether two JSON texts differ in nothing but the order of their keys. Records read back from
+    a snapshot have theirs sorted, and fetched ones do not."""
+    try:
+        return a == b or json.dumps(json.loads(a), sort_keys=True) == json.dumps(json.loads(b), sort_keys=True)
+    except ValueError:  # a damaged file
+        return False
+
+
 def write_json(path: Path, obj, indent: int | None = 1) -> bool:
     """Write JSON if the content differs; returns True when the file changed."""
     text = json.dumps(obj, indent=indent, ensure_ascii=False, separators=(",", ":") if indent is None else None)
     text += "\n"
-    if path.exists() and path.read_text(encoding="utf-8") == text:
+    if path.exists() and _say_the_same(path.read_text(encoding="utf-8"), text):
         return False
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix(path.suffix + ".tmp")
@@ -415,7 +424,7 @@ def _read_json(path: Path, default):
 def update_changes(data_dir: Path, new_events: list[dict]) -> list[dict]:
     """Append events to data/changes.json (full history, oldest first, de-duplicated by id)."""
     path = data_dir / "changes.json"
-    existing = _read_json(path, {"events": []})["events"]
+    existing = read_events(data_dir)
     seen = {e["id"] for e in existing}
     appended = []
     for event in new_events:
@@ -1439,7 +1448,13 @@ def read_meta(data_dir: Path) -> dict | None:
 
 
 def read_events(data_dir: Path) -> list[dict]:
-    return _read_json(data_dir / "changes.json", {"events": []})["events"]
+    """Every change so far. Sites in older ones were saved with doctors' names, which come out here."""
+    events = _read_json(data_dir / "changes.json", {"events": []})["events"]
+    for event in events:
+        if event["field"] == "sites":
+            for side in ("old_value", "new_value"):
+                event[side] = event[side] and without_doctors(event[side])
+    return events
 
 
 # --- AI summaries (pipeline/summarize.py) ------------------------------------------

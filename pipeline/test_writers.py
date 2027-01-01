@@ -34,6 +34,7 @@ from pipeline.writers import (
     write_expanding,
     write_feeds,
     write_finder,
+    write_json,
     write_sites,
     write_trials,
 )
@@ -41,6 +42,15 @@ from pipeline.writers import (
 
 def read(path):
     return json.loads(path.read_text(encoding="utf-8"))
+
+
+def test_a_file_that_already_says_the_same_is_left_alone(tmp_path):
+    path = tmp_path / "x.json"
+    assert write_json(path, {"a": 1, "b": {"c": 2, "d": 3}})
+    assert not write_json(path, {"b": {"d": 3, "c": 2}, "a": 1})  # only the order of the keys differs
+    assert write_json(path, {"a": True, "b": {"c": 2, "d": 3}})
+    path.write_text('{"a": tr')
+    assert write_json(path, {"a": True})
 
 
 def test_every_normalized_field_is_allowlisted_or_excluded(raw_study):
@@ -89,6 +99,14 @@ def test_changes_feed_appends_and_deduplicates(tmp_path, day1, day2):
     feed = read(tmp_path / "changes.json")
     assert feed["event_count"] == len(events) == len(all_events)
     assert [e["id"] for e in feed["events"]] == [e["id"] for e in events]
+
+
+def test_an_older_event_loses_its_doctors_names_and_nothing_else(tmp_path, day1, day2):
+    event = next(e for e in diff_snapshots(day1, day2).events if e["type"] == "site_added")
+    site = dict(event["new_value"][0], facility="Jane Example, MD")
+    update_changes(tmp_path, [dict(event, new_value=[site])])
+    assert update_changes(tmp_path, []) == [dict(event, new_value=[dict(site, facility=None)])]
+    assert "Jane" not in (tmp_path / "changes.json").read_text()
 
 
 def test_changes_feed_rejects_unknown_event_types(tmp_path, day1, day2):

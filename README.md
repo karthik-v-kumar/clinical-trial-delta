@@ -52,9 +52,11 @@ For clinical professionals (`/clinicians`):
 - The site lists institutions, never investigators: investigator names and
   contact details are not fetched, and every trial links to its
   ClinicalTrials.gov record for those. Where the registered sponsor is a person,
-  the site shows "An investigator at" and the institution. One exception: a study
-  site registered only under a doctor's name, usually a small practice, keeps it,
-  because that is where a patient would go.
+  the site shows "An investigator at" and the institution. A study site that goes
+  by its doctor's name reads "A doctor's office", or shows only its city. Hospitals
+  and clinics named after someone keep their names. Text the registry's authors
+  wrote, such as a summary or a list of criteria, is shown as it is, and in a few
+  trials it mentions a doctor.
 
 **Status:** milestones M1 (data pipeline), M2 (site) and M3 (AI summaries and
 evals) are built. See [BUILD_BRIEF.md](BUILD_BRIEF.md) for the full spec and
@@ -73,9 +75,13 @@ watchlist.json ──► fetch ──► normalize ──► snapshot ──► 
   must add up to the API's own `totalCount`.
 - **Normalize:** turns each study into a deterministic record. Site contacts,
   investigator names, phone numbers and e-mails are never requested from the
-  API. The registry lets a person be a trial's sponsor or collaborator, so a
-  sponsor's name is replaced by where they work, and a collaborator's is left
-  out, before anything is saved.
+  API. The registry also lets a person be a trial's sponsor or collaborator, and
+  lets a study site go by a doctor's name. `pipeline/people.py` takes those names
+  out before anything is saved: a sponsor is shown by where they work, a
+  collaborator is left out, and a doctor is cut out of the site's name. A rule
+  finds most of them by a title or a word such as "Praxis". The rest were found by
+  reading the list, and are stored as fingerprints, so the file does not publish
+  the names it hides.
 - **Snapshot:** `data/snapshots/YYYY-MM-DD.json` is written once a day and
   never overwritten. It points to content-addressed records in
   `data/snapshots/records/`, so an unchanged trial is stored only once. The
@@ -206,6 +212,7 @@ pipeline/            Python package (standard library only)
   run.py             entrypoint: python -m pipeline.run <mode>
   fetch/ctgov.py     ClinicalTrials.gov API v2 client (one module per source)
   normalize.py       raw study -> stable record
+  people.py          takes people's names out of a record
   snapshot.py        write-once daily snapshots
   diff.py            typed change events
   eligibility.py     criteria text -> inclusion/exclusion checklist

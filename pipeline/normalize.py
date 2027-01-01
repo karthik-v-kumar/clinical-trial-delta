@@ -8,7 +8,8 @@ from __future__ import annotations
 
 import hashlib
 import json
-import re
+
+from .people import is_them, lead_sponsor, site_name, split_collaborators
 
 SCHEMA_VERSION = 1
 
@@ -34,111 +35,12 @@ def _str_list(values) -> list[str]:
     return [v.strip() for v in (values or []) if isinstance(v, str) and v.strip()]
 
 
-# --- people ------------------------------------------------------------------
-# The site shows institutions, never people. The registry lets a person be a trial's
-# sponsor or collaborator, and some of them name themselves as the place where it runs.
-# Those names stop here, before anything is saved.
-
-INVESTIGATOR_AT = "An investigator at "  # then the institution
-
-_ORGANIZATION_WORD = re.compile(
-    r"universi|hospital|hôpital|klini|clinic|pharma|health|institut"  # also inside a longer word
-    r"|\b(?:univ|academ|agenc|alliance|as+ocia|board|bureau|cent(?:er|re|ro|rum)s?\b|colleg|company\b|consorti|corporat"
-    r"|council|depart|develop|diabet|diagnos|facult|federat|fondation|fondazione|foods?\b|foundation|fund\b|fundaci"
-    r"|government|group|laborat|labs?\b|medical|medicine|ministr|municipal|national|network|nutrition|program|region"
-    r"|research|scien|servic|societ|société|sociedad|stichting|stiftung|system|tech\b|technolog|therap|trust\b|union)",
-    re.IGNORECASE,
-)
-_COMPANY_FORM = re.compile(r"\s(?:Inc|Ltd|Limited|LLC|Corp|[Pp]lc|GmbH|AG|AB|AS|A/S|BV|NV|SE|SA|S\.p\.A|K\.K)\.?$")
-_TITLE = re.compile(r"\b(?:Dr|Prof)\b|,\s*(?:M\.?D|Ph\.?D|D\.?O|DMSc|M\.?Sc|MBBS|R\.?N)\b")
-_NAME_SHAPE = re.compile(r"[^\W\d_][\w.'’-]*(?: [^\W\d_][\w.'’-]*){1,3}")
-_PARTICLES = frozenset("al bin da de del den der di du el la le ten ter van von".split())
-
-# Organizations with a name that could be a person's. Each run logs the trials where a
-# collaborator was left out; if one turns out to be an organization, add it here.
-KNOWN_ORGANIZATIONS = frozenset(
-    {
-        "Barry Callebaut",
-        "Betri Stuðul",
-        "Bioventure Hub",
-        "Brandon Biocatalyst",
-        "CHU Grenoble Alpes",
-        "Endokrinologikum Hamburg",
-        "Landstinget Kronoberg, Sweden",
-        "Merck Shering-Plough JV Study",
-        "PT. Schering-Plough. Tbk Indonesia",
-        "St. Anne",
-        "Stellar Biotics",
-        "Sygesikringen Danmark",
-        "Voedingsadvies Broer",
-    }
-)
-
-
-def _is_organization(name: str) -> bool:
-    """Whether a name is clearly an organization's. Only what comes before a comma counts,
-    or "Example Foods, Inc.": "Jane Doe, Example Hospital" is a person who works at one."""
-    head, _, rest = name.partition(",")
-    return name in KNOWN_ORGANIZATIONS or bool(
-        _ORGANIZATION_WORD.search(head) or _COMPANY_FORM.search(head) or _COMPANY_FORM.fullmatch(rest)
-    )
-
-
-def _could_be_a_person(name: str) -> bool:
-    """Whether a name has a title, or the two to four capitalized words of a person's name."""
-    return bool(_TITLE.search(name)) or any(
-        _NAME_SHAPE.fullmatch(part) and all(word[0].isupper() or word in _PARTICLES for word in part.split())
-        for part in (name.partition(",")[0].strip(), name.replace(",", ""))
-    )
-
-
-def _words(text: str) -> set[str]:
-    return set(re.findall(r"\w{3,}", text.casefold()))
-
-
-def _is_them(place: str | None, person: str | None) -> bool:
-    """Whether a workplace or a site is only that person's name again."""
-    return bool(place and person and not _is_organization(place) and _words(place) & _words(person))
-
-
-def _lead_sponsor(module: dict) -> tuple[dict | None, str | None]:
-    """The sponsor of record, and the name that was taken out of it when that is a person's.
-    A person is shown by where they work."""
-    lead = module.get("leadSponsor")
-    if not lead:
-        return None, None
-    name, kind = _text(lead.get("name")), lead.get("class")
-    party = module.get("responsibleParty") or {}
-    if not name or _is_organization(name) or not (kind == "INDIV" or party.get("type") == "SPONSOR_INVESTIGATOR"):
-        return {"name": name, "class": kind}, None
-    where = _text(party.get("investigatorAffiliation"))
-    known = where and not _is_them(where, name)
-    return {"name": f"{INVESTIGATOR_AT}{where}" if known else "An individual", "class": kind}, name
-
-
-def split_collaborators(module: dict) -> tuple[list[str], int]:
-    """The organizations among a trial's collaborators, and how many names were left out
-    because they could be a person's. The registry marks those "UNKNOWN", as it does any
-    organization it has not met before."""
-    kept, left_out = [], 0
-    for entry in module.get("collaborators") or []:
-        name = _text(entry.get("name"))
-        if not name:
-            continue
-        unsure = entry.get("class") in (None, "INDIV", "UNKNOWN") or _TITLE.search(name)
-        if unsure and not _is_organization(name) and _could_be_a_person(name):
-            left_out += 1
-        else:
-            kept.append(name)
-    return kept, left_out
-
-
 def _site(loc: dict, sponsor_person: str | None) -> dict:
     geo = loc.get("geoPoint") or {}
-    facility = _text(loc.get("facility"))
+    facility, city = _text(loc.get("facility")), _text(loc.get("city"))
     return {
-        "facility": None if _is_them(facility, sponsor_person) else facility,
-        "city": _text(loc.get("city")),
+        "facility": None if is_them(facility, sponsor_person) else site_name(facility, city),
+        "city": city,
         "state": _text(loc.get("state")),
         "country": _text(loc.get("country")),
         "status": loc.get("status"),
@@ -151,6 +53,13 @@ def _site_sort_key(site: dict) -> tuple:
     return tuple((site.get(k) or "").casefold() for k in ("country", "state", "city", "facility")) + (
         site.get("status") or "",
     )
+
+
+def without_doctors(sites: list[dict]) -> list[dict]:
+    """Stored sites, named as `people.site_name` names them today. Older ones were saved with
+    doctors' names, and that module may learn more names later."""
+    renamed = [{**s, "facility": site_name(s["facility"], s["city"])} for s in sites]
+    return sites if renamed == sites else sorted(renamed, key=_site_sort_key)
 
 
 def normalize_study(raw: dict) -> dict:
@@ -169,7 +78,7 @@ def normalize_study(raw: dict) -> dict:
     nct_id = ident.get("nctId")
     if not nct_id:
         raise ValueError("study record has no NCT number")
-    lead_sponsor, sponsor_person = _lead_sponsor(sponsor)
+    sponsor_shown, sponsor_person = lead_sponsor(sponsor)
 
     return {
         "nct_id": nct_id,
@@ -200,7 +109,7 @@ def normalize_study(raw: dict) -> dict:
         "last_update_posted": (status.get("lastUpdatePostDateStruct") or {}).get("date"),
         "results_first_posted": (status.get("resultsFirstPostDateStruct") or {}).get("date"),
         "has_results": bool(raw.get("hasResults", False)),
-        "lead_sponsor": lead_sponsor,
+        "lead_sponsor": sponsor_shown,
         "collaborators": split_collaborators(sponsor)[0],
         "conditions": _str_list((ps.get("conditionsModule") or {}).get("conditions")),
         "interventions": [

@@ -15,9 +15,10 @@ daily
 rebuild
     Re-writes the site's data files (data/trials, data/collections, data/sites,
     data/meta.json) from the most recent snapshot, without contacting the
-    registry. Use it after changing a writer, the eligibility parser or display
-    metadata in watchlist.json, so the site picks the change up without waiting
-    for the next daily run. It never touches data/snapshots or data/changes.json.
+    registry. Use it after changing a writer, the eligibility parser, the names
+    that people.py hides or display metadata in watchlist.json, so the site picks
+    the change up without waiting for the next daily run. It never touches
+    data/snapshots or data/changes.json.
 
 The mode is recorded in meta.json (run.mode for the run that fetched the
 snapshot, rebuild.mode for a later rebuild) and in the snapshot manifest, so
@@ -54,7 +55,8 @@ from .clock import now_iso, today
 from .config import WATCHLIST_PATH, Watchlist, load_watchlist
 from .diff import diff_snapshots
 from .fetch.ctgov import Client, FetchError
-from .normalize import normalize_study, split_collaborators
+from .normalize import normalize_study
+from .people import split_collaborators
 from .snapshot import CollectionState, Snapshot, SnapshotStore
 from .writers import (
     read_events,
@@ -308,6 +310,20 @@ def run(
     return summary
 
 
+def _in_watchlist_order(snap: Snapshot, wl: Watchlist) -> Snapshot:
+    """A stored snapshot is sorted by id. A trial's page takes its color from the first of its
+    conditions, so a rebuild has to list them in the order a daily run does."""
+    rank = {entry.id: i for i, entry in enumerate([*wl.collections, *wl.queries])}
+
+    def in_order(by_id: dict) -> dict:
+        return dict(sorted(by_id.items(), key=lambda item: rank.get(item[0], len(rank))))
+
+    snap.collections = in_order(snap.collections)
+    for state in snap.collections.values():
+        state.queries = in_order(state.queries)
+    return snap
+
+
 def rebuild(
     wl: Watchlist,
     store: SnapshotStore,
@@ -324,7 +340,7 @@ def rebuild(
     snapshot_date = snapshot_date or dates[-1]
     if snapshot_date != dates[-1]:
         raise RunFailed(f"rebuild only works from the latest snapshot ({dates[-1]}), not {snapshot_date}")
-    snap = store.read(snapshot_date)
+    snap = _in_watchlist_order(store.read(snapshot_date), wl)
     missing = [c.id for c in wl.collections if c.id not in snap.collections]
     warnings = [
         f"collection {cid} is not in snapshot {snapshot_date}; it appears after the next daily run" for cid in missing

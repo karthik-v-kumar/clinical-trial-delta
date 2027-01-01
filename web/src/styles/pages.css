@@ -1041,6 +1041,12 @@
 .trial-where .map-stage {
   margin-block: var(--s-5) var(--s-6);
 }
+.trial-where .fine {
+  margin-bottom: var(--s-5);
+}
+.trial-where .fine:has(+ .fine) {
+  margin-bottom: var(--s-2);
+}
 .countries {
   columns: 3 300px;
   column-gap: clamp(24px, 4vw, 56px);

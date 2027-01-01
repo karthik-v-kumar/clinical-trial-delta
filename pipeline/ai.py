@@ -15,7 +15,7 @@ import json
 import re
 
 from .llm import MAX_INPUT_CHARS, LLMClient, LLMError
-from .normalize import INVESTIGATOR_AT
+from .people import INVESTIGATOR_AT
 
 # Replies are short; the cap is generous because "thinking" models spend part of it
 # on reasoning before they answer, and a reply cut off mid-JSON is unusable.

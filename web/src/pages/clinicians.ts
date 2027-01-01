@@ -311,7 +311,7 @@ export async function cliniciansPage(meta: Meta): Promise<Page> {
           "p",
           null,
           h("strong", null, "Institutions, not investigators."),
-          " This site lists the institutions that run each trial. The ",
+          " This site lists the institutions that run each trial. A practice that goes by its doctor's name reads “A doctor's office”. The ",
           term("principal-investigator", "principal investigators"),
           " and study contacts are on ClinicalTrials.gov, which is the official and current source.",
         ),

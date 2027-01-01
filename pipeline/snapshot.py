@@ -33,6 +33,8 @@ import tempfile
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from .normalize import without_doctors
+
 SNAPSHOT_SCHEMA_VERSION = 1
 _DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
@@ -190,6 +192,8 @@ class SnapshotStore:
         return _read_json(self.manifest_path(date))
 
     def read(self, date: str) -> Snapshot:
+        """A full snapshot. Each record is checked against its hash, then its sites lose any
+        doctor's name, so that an older copy compares cleanly with a new one."""
         manifest = self.read_manifest(date)
         if manifest.get("schema_version") != SNAPSHOT_SCHEMA_VERSION:
             raise SnapshotCorruptError(f"snapshot {date}: unsupported schema {manifest.get('schema_version')}")
@@ -198,6 +202,8 @@ class SnapshotStore:
             record = _read_json(self.record_path(digest))
             if content_hash_full(record) != digest:
                 raise SnapshotCorruptError(f"snapshot {date}: record for {nct} does not match hash {digest}")
+            if record.get("sites"):
+                record["sites"] = without_doctors(record["sites"])
             trials[nct] = record
         return Snapshot(
             snapshot_date=manifest["snapshot_date"],
