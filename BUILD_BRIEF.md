@@ -29,10 +29,9 @@ therapeutic areas, shows the trial landscape per area, and — the differentiato
 **diffs the registry against its own previous snapshots** to surface what changed:
 new trials, status flips, enrollment changes, endpoint edits, sites added or removed.
 
-Two audiences, in this order:
-1. Portfolio piece for Karthik's applications to biotech / health-tech AI startups
-   (life-sciences wedge). It must demo well live in an interview on a phone.
-2. A genuinely useful tool for Karthik and family ("what trials exist for X, where,
+The audience:
+
+1. A genuinely useful tool for Karthik and family ("what trials exist for X, where,
    and what changed lately").
 
 ## Hard rules (do not violate)
@@ -83,8 +82,7 @@ plus display metadata (name, one-line why-it-matters, accent color).
    empagliflozin, dapagliflozin (SGLT2 class), DPP-4 class terms; sponsors of note:
    Novo Nordisk, Eli Lilly, Boehringer Ingelheim, AstraZeneca.
    *Why it matters line:* South Asians develop type 2 diabetes earlier and at lower
-   body weights than other groups — this collection exists for the family as much
-   as the portfolio.
+   body weights than other groups.
 3. **Cholesterol & lipid disorders** — cond: Hypercholesterolemia, Dyslipidemias,
    Hypertriglyceridemia; intr: statin class terms, evolocumab, alirocumab (PCSK9
    class), inclisiran, bempedoic acid, evinacumab; sponsors of note: Amgen,
