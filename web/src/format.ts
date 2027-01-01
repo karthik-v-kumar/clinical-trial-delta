@@ -178,7 +178,6 @@ const SPONSOR_CLASS: Record<string, string> = {
   NIH: "U.S. National Institutes of Health",
   FED: "U.S. federal agency",
   OTHER_GOV: "Government",
-  INDIV: "Individual",
   NETWORK: "Research network",
   OTHER: "University, hospital or other",
   UNKNOWN: "Unknown",
@@ -193,8 +192,14 @@ export const allocationLabel = lookup(ALLOCATION);
 export const modelLabel = lookup(MODEL);
 export const interventionTypeLabel = lookup(INTERVENTION_TYPE);
 export const armTypeLabel = lookup(ARM_TYPE);
-export const sponsorClassLabel = lookup(SPONSOR_CLASS);
 export const sexLabel = lookup(SEX);
+
+/** What kind of organization a sponsor is, to follow its name. Nothing for a person: "An individual" has said it. */
+export const sponsorKind = (code: string | null | undefined): string | null =>
+  code && code !== "INDIV" ? lookup(SPONSOR_CLASS)(code).replace(/^[A-Z](?=[a-z])/, (letter) => letter.toLowerCase()) : null;
+
+/** A sponsor inside a sentence: "an investigator at…", while an organization keeps its capital. */
+export const sponsorInSentence = (name: string): string => name.replace(/^An (?=investigator at |individual$)/, "an ");
 
 export function whoMaskedLabel(who: string[]): string {
   return who.map((w) => WHO_MASKED[w] ?? sentenceCase(w).toLowerCase()).join(", ");

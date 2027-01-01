@@ -1,6 +1,8 @@
 import copy
 import json
 
+import pytest
+
 from pipeline.normalize import content_hash, normalize_study
 
 
@@ -32,6 +34,74 @@ def test_no_personal_data_survives(raw_study):
         assert needle not in blob
     for key in ("contacts", "phone", "email", "centralContacts", "overallOfficials", "responsibleParty"):
         assert f'"{key}"' not in blob
+
+
+def with_sponsor(raw_study, **module) -> dict:
+    raw = copy.deepcopy(raw_study)
+    raw["protocolSection"]["sponsorCollaboratorsModule"] = module
+    return normalize_study(raw)
+
+
+@pytest.mark.parametrize(
+    ("name", "kind", "party", "shown"),
+    [
+        # The registry has two ways to say that the sponsor is a person.
+        ("Jane Example, MD, PhD", "OTHER", ("SPONSOR_INVESTIGATOR", "Example Hospital"), "An investigator at Example Hospital"),
+        ("Example, Jane, M.D.", "INDIV", ("PRINCIPAL_INVESTIGATOR", "Site 21"), "An investigator at Site 21"),
+        # A job title after the name does not make it an organization, nor does a workplace that shares a word with it.
+        ("Jane Example, Director, Example University", "INDUSTRY", ("SPONSOR_INVESTIGATOR", "Example University"), "An investigator at Example University"),
+        # No institution to show: none given, or the name again in its place.
+        ("Example, Jane, M.D.", "INDIV", None, "An individual"),
+        ("Jane Example", "OTHER", ("SPONSOR_INVESTIGATOR", " "), "An individual"),
+        ("Example, Jane, M.D.", "INDIV", ("PRINCIPAL_INVESTIGATOR", "Jane Example, M.D."), "An individual"),
+        # An organization keeps its name, whatever the registry calls it.
+        ("Example University Trial Center", "OTHER", ("SPONSOR_INVESTIGATOR", "Example Hospital"), "Example University Trial Center"),
+        ("Example Innovation Fund", "INDIV", None, "Example Innovation Fund"),
+        ("Example Foods, Inc.", "INDUSTRY", ("SPONSOR_INVESTIGATOR", "Example Hospital"), "Example Foods, Inc."),
+        ("Jane Example Wellness", "INDUSTRY", ("SPONSOR", None), "Jane Example Wellness"),
+    ],
+)
+def test_a_person_who_sponsors_a_trial_is_shown_by_where_they_work(raw_study, name, kind, party, shown):
+    module = {"leadSponsor": {"name": name, "class": kind}}
+    if party:
+        module["responsibleParty"] = {"type": party[0], "investigatorAffiliation": party[1]}
+    assert with_sponsor(raw_study, **module)["lead_sponsor"] == {"name": shown, "class": kind}
+
+
+def test_a_sponsor_listed_as_the_trial_site_is_an_unnamed_site(raw_study):
+    raw = copy.deepcopy(raw_study)
+    raw["protocolSection"]["sponsorCollaboratorsModule"] = {
+        "leadSponsor": {"name": "Jane Example, MD", "class": "OTHER"},
+        "responsibleParty": {"type": "SPONSOR_INVESTIGATOR", "investigatorAffiliation": "Sample Institute"},
+    }
+    places = ["Example Jane Q.", "Example Hospital", "Sample Clinic", None]
+    raw["protocolSection"]["contactsLocationsModule"]["locations"] = [{"facility": f, "city": "Lyon"} for f in places]
+    facilities = {s["facility"] for s in normalize_study(raw)["sites"]}
+    assert facilities == {None, "Example Hospital", "Sample Clinic"}
+
+
+def test_people_are_not_listed_as_collaborators(raw_study):
+    organizations = [
+        ("Example University", "OTHER"),
+        ("Kenney & Ross", "OTHER"),
+        ("Example Foods, Inc.", "UNKNOWN"),
+        ("Example Health, Exampleland", "UNKNOWN"),
+        ("Dr Example Teaching Hospital, Exampleville", "UNKNOWN"),
+        ("Barry Callebaut", "UNKNOWN"),  # listed in KNOWN_ORGANIZATIONS
+        ("EU grant", "UNKNOWN"),
+    ]
+    people = [
+        ("Jane Example", "UNKNOWN"),
+        ("Jane Q. Example", "INDIV"),
+        ("Example, Jane", "UNKNOWN"),
+        ("Jane van der Example", "UNKNOWN"),
+        ("Željka Šimić-Example", "UNKNOWN"),
+        ("Jane Example, Ph.D.", "OTHER"),
+        ("Jane Example, Senior Pharmacist, Example Hospital", "UNKNOWN"),
+        ("Example scale, with permission from Dr Jane Example", "UNKNOWN"),
+    ]
+    listed = [{"name": name, "class": kind} for pair in zip(people, organizations + organizations[:1], strict=True) for name, kind in pair]
+    assert with_sponsor(raw_study, collaborators=listed)["collaborators"] == [name for name, _ in organizations + organizations[:1]]
 
 
 def test_sites_are_sorted_and_minimal(raw_study):

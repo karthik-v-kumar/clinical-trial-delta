@@ -14,6 +14,7 @@ test("a head count is marked where it counts people, not inside another number",
 });
 
 test("names and statuses are marked whole, and nothing is marked twice", () => {
+  assert.deepEqual(marked("It is run by an investigator at Acme Clinic.", "An investigator at Acme Clinic"), ["an investigator at Acme Clinic"]);
   assert.deepEqual(marked("Merck runs this Phase 2/3 trial, which is Recruiting.", "Phase 2/3", "Merck", null, "Recruiting"), ["Merck", "Phase 2/3", "Recruiting"]);
   assert.deepEqual(marked("Run by Eli Lilly and Company.", "No phase", "Lilly", 5, "Completed"), ["Lilly"]);
   assert.deepEqual(marked("Uncompleted visits are allowed.", "Completed"), []);

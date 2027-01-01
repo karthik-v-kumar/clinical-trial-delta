@@ -11,6 +11,7 @@ import {
   deriveSiteMoves,
   factsInText,
   pickExample,
+  shipSummary,
   uniqueChanges,
 } from "./derive.mjs";
 
@@ -123,6 +124,14 @@ test("the example is the largest trial whose current summary states every checke
   const summaries = new Map([summary("NCT1"), summary("NCT2", "old"), summary("NCT3", "h", "No facts here."), summary("NCT4")]);
   assert.equal(pickExample(trials, summaries).nct_id, "NCT1", "a stale summary, one missing a fact and a non-industry trial are passed over");
   assert.equal(pickExample(trials, new Map()), null);
+});
+
+test("a summary of an older record leaves its text behind", () => {
+  const summary = { schema_version: 1, nct_id: "NCT1", content_hash: "h", summary: "Text.", facts: {} };
+  assert.equal(shipSummary(summary, trial("NCT1")), summary);
+  const marker = { schema_version: 1, nct_id: "NCT1", content_hash: "h" };
+  assert.deepEqual(shipSummary(summary, trial("NCT1", { content_hash: "new" })), marker);
+  assert.deepEqual(shipSummary(summary, undefined), marker);
 });
 
 test("site moves count every site once, by country and by area", () => {

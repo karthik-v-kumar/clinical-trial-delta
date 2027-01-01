@@ -25,6 +25,7 @@ import {
   derivePlaces,
   deriveSiteMoves,
   pickExample,
+  shipSummary,
   slimTrial,
   uniqueChanges,
 } from "./derive.mjs";
@@ -40,9 +41,9 @@ const FEEDS = "feeds";
 const readJson = async (file) => JSON.parse(await readFile(file, "utf8"));
 const save = (name, value) => writeFile(path.join(target, name), JSON.stringify(value));
 
-/** Copy one JSON file and hand back what it holds. */
-async function copyJson(name) {
-  const parsed = await readJson(path.join(source, name));
+/** Copy one JSON file and hand back what it holds. `change` can trim it on the way. */
+async function copyJson(name, change = (parsed) => parsed) {
+  const parsed = change(await readJson(path.join(source, name)));
   await save(name, parsed);
   return parsed;
 }
@@ -74,7 +75,9 @@ async function main() {
     for (let i = 0; i < names.length; i += 200) {
       await Promise.all(
         names.slice(i, i + 200).map(async (n) => {
-          const parsed = await copyJson(path.join(dir, n));
+          // The trials have been read by now: DIRECTORIES lists them first.
+          const trim = (file) => (dir === "summaries" && file.nct_id ? shipSummary(file, trials.get(file.nct_id)) : file);
+          const parsed = await copyJson(path.join(dir, n), trim);
           if (dir === "trials") trials.set(parsed.nct_id, slimTrial(parsed));
           else if (dir === "summaries" && parsed.nct_id) summaries.set(parsed.nct_id, parsed);
           else if (dir === "collections") collections.set(parsed.id, parsed);

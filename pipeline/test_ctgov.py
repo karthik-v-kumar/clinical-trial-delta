@@ -87,7 +87,8 @@ def test_pages_until_no_token_and_checks_total():
     first, second = params_of(t.urls[0]), params_of(t.urls[1])
     assert first["countTotal"] == "true" and first["pageSize"] == "1000" and "pageToken" not in first
     assert second["pageToken"] == "tok"
-    # Never request personal data: no whole contacts module, no contact/official/responsible-party pieces.
+    # Never request personal data: no whole contacts module, no contact/official pieces, and of the
+    # responsible party only the role and the workplace.
     fields = first["fields"].split(",")
     assert "protocolSection.contactsLocationsModule" not in fields
     assert not [
@@ -95,6 +96,7 @@ def test_pages_until_no_token_and_checks_total():
         for f in fields
         if f.rsplit(".", 1)[-1] in {"contacts", "centralContacts", "overallOfficials", "responsibleParty"}
     ]
+    assert not [f for f in fields if "investigatorFullName" in f or "investigatorTitle" in f or "oldNameTitle" in f]
     assert "protocolSection.sponsorCollaboratorsModule" not in fields
 
 

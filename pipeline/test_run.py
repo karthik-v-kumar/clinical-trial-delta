@@ -154,6 +154,27 @@ def test_bad_record_keeps_its_previous_version(tmp_path, registry):
     assert read(tmp_path / "trials" / "NCT10000004.json")["phases"] == ["PHASE2", "PHASE3"]
 
 
+def test_a_person_never_reaches_the_data_or_the_log(tmp_path, registry):
+    day1, _ = registry
+    for s in day1["glp1-obesity-drugs"] + day1["t2d-drugs"]:
+        s["protocolSection"]["sponsorCollaboratorsModule"] = {
+            "leadSponsor": {"name": "Jane Sponsor, MD", "class": "OTHER"},
+            "responsibleParty": {"type": "SPONSOR_INVESTIGATOR", "investigatorAffiliation": "Example University"},
+            "collaborators": [{"name": "Sam Helper, Ph.D.", "class": "UNKNOWN"}],
+        }
+    bad = day1["lipids-drugs"][0]["protocolSection"]["sponsorCollaboratorsModule"]
+    bad["collaborators"] = ["not a collaborator"]  # must not stop the run
+    lines: list[str] = []
+    result = run("daily", "2026-01-05", data_dir=tmp_path, client=FakeClient(day1), log=lines.append)
+    assert result["trials"] == 3
+    saved = "".join(p.read_text(encoding="utf-8") for p in tmp_path.rglob("*") if p.is_file())
+    assert "An investigator at Example University" in saved
+    for name in ("Jane Sponsor", "Sam Helper"):
+        assert name not in saved + " ".join(lines)
+    [line] = [x for x in lines if "collaborators left out" in x]
+    assert line.endswith("NCT10000001, NCT10000002, NCT10000003")
+
+
 def test_bad_record_with_no_history_is_skipped(tmp_path, registry):
     day1, _ = registry
     day1["lipids-drugs"][0]["protocolSection"]["designModule"] = "not a module"

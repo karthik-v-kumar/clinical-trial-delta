@@ -25,9 +25,10 @@ USER_AGENT = "clinical-trial-delta/1.0 (+https://github.com/karthik-v-kumar/clin
 PAGE_SIZE = 1000  # API maximum
 
 # Only the pieces the normalizer reads. Deliberately excluded: results sections
-# (large; the hasResults flag is enough), and every contact / official / responsible
-# party field, so that no personal names, phone numbers or e-mails ever enter the
-# pipeline (hard rule: no personal data).
+# (large; the hasResults flag is enough), and every contact, official and investigator
+# name, phone number and e-mail (hard rule: no personal data). A trial's sponsor can be
+# a person too. The responsible party's role says when, and the normalizer then puts
+# their workplace in place of the name.
 FIELDS = (
     "protocolSection.identificationModule.nctId",
     "protocolSection.identificationModule.briefTitle",
@@ -36,6 +37,8 @@ FIELDS = (
     "protocolSection.statusModule",
     "protocolSection.sponsorCollaboratorsModule.leadSponsor",
     "protocolSection.sponsorCollaboratorsModule.collaborators",
+    "protocolSection.sponsorCollaboratorsModule.responsibleParty.type",
+    "protocolSection.sponsorCollaboratorsModule.responsibleParty.investigatorAffiliation",
     "protocolSection.descriptionModule.briefSummary",
     "protocolSection.conditionsModule.conditions",
     "protocolSection.designModule",

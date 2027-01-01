@@ -8,7 +8,7 @@ import { loadExpanding, loadSiteMoves } from "../data";
 import { changeRow } from "../changes";
 import { clear, external, h, link, type Child } from "../dom";
 import { drawMarks, drawMoves, drawOpen } from "../drawings";
-import { formatDate, formatInt, longDay, plural, sponsorClassLabel } from "../format";
+import { formatDate, formatInt, longDay, plural, sponsorKind } from "../format";
 import { followButton } from "../follow";
 import { term } from "../glossary";
 import { openTile, tile } from "../marks";
@@ -22,8 +22,6 @@ const COUNTRIES_NAMED = 4;
 const SITE_DOT = 7; // pixels from one site's dot to the next
 
 const total = (counts: number[]) => counts.reduce((a, b) => a + b, 0);
-/** "industry", but still "U.S. federal agency". */
-const sponsorKind = (code: string) => sponsorClassLabel(code).replace(/^[A-Z](?=[a-z])/, (letter) => letter.toLowerCase());
 
 function listText(items: string[]): string {
   if (items.length > 3) return `${items.slice(0, 3).join(", ")} and ${formatInt(items.length - 3)} more`;
@@ -154,6 +152,7 @@ function trialRow(trial: ExpandingTrial, index: ExpandingIndex, colors: string[]
   const sites = [open ? `${formatInt(open)} recruiting` : "", soon ? `${formatInt(soon)} not open yet` : ""].filter(Boolean).join(", ");
   const named = trial.countries.slice(0, COUNTRIES_NAMED).map(([country, n]) => (trial.countries.length > 1 ? `${country} ${formatInt(n)}` : country));
   const more = trial.countries.length - COUNTRIES_NAMED;
+  const kind = sponsorKind(trial.sponsor_class);
   return h(
     "li",
     { class: "sign" },
@@ -166,7 +165,7 @@ function trialRow(trial: ExpandingTrial, index: ExpandingIndex, colors: string[]
         "p",
         { class: "found-line" },
         phaseWords(trial.phases),
-        h("span", null, trial.sponsor ?? "Sponsor not given", trial.sponsor_class ? h("span", { class: "quiet" }, ` (${sponsorKind(trial.sponsor_class)})`) : null),
+        h("span", null, trial.sponsor ?? "Sponsor not given", kind ? h("span", { class: "quiet" }, ` (${kind})`) : null),
       ),
       h(
         "div",

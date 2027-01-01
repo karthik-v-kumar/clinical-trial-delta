@@ -25,7 +25,7 @@ export const GLOSSARY: Record<string, GlossaryEntry> = {
   sponsor: {
     title: "Sponsor",
     group: "Basics",
-    text: "The company, university or agency that is responsible for running the trial.",
+    text: "The company, university or agency that is responsible for running the trial. Sometimes it is one researcher. This site then says where they work, not who they are.",
   },
   collaborator: {
     title: "Collaborator",

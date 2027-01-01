@@ -144,7 +144,7 @@ export interface Trial {
   last_update_posted: string | null;
   results_first_posted: string | null;
   has_results: boolean;
-  lead_sponsor: { name: string | null; class: string | null } | null;
+  lead_sponsor: { name: string | null; class: string | null } | null; // a person reads "An investigator at <institution>"
   collaborators: string[];
   conditions: string[];
   interventions: { type: string | null; name: string | null; other_names: string[] }[];

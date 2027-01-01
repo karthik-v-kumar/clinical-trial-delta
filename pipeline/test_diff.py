@@ -230,6 +230,24 @@ def test_duplicate_site_names_are_counted_not_merged(day1):
     assert event["type"] == "site_removed" and event["old_value"] == [DALLAS]
 
 
+def test_a_site_that_gains_or_loses_its_name_is_the_same_site(day1):
+    def at(*sites):
+        snap = copy.deepcopy(day1)
+        snap.trials["NCT90000005"]["sites"] = [{"facility": f, "city": c, "state": None, "country": "France"} for f, c in sites]
+        return snap
+
+    def moves(before, after):
+        after.snapshot_date = DAY2
+        return {e["type"]: [s["facility"] for s in e["new_value"] or e["old_value"]] for e in diff_snapshots(before, after).events}
+
+    assert moves(at((None, "Lyon")), at(("Example Hospital", "Lyon"))) == {}
+    assert moves(at(("Example Hospital", "Lyon")), at((None, "Lyon"))) == {}
+    # Only as many as were unnamed, and only in the same city.
+    two = at(("Example Hospital", "Lyon"), ("Sample Clinic", "Lyon"))
+    assert moves(at((None, "Lyon")), two) == {"site_added": ["Sample Clinic"]}
+    assert moves(at((None, "Paris")), at(("Example Hospital", "Lyon"))) == {"site_added": ["Example Hospital"], "site_removed": [None]}
+
+
 def test_many_sites_added_is_one_event(day1):
     later = copy.deepcopy(day1)
     later.snapshot_date = DAY2

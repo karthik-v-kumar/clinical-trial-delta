@@ -239,6 +239,15 @@ export function pickExample(trials, summaries) {
   };
 }
 
+/**
+ * A summary as the site gets it. One written for an older version of the record is never
+ * shown, so its text stays behind and only what the trial page needs to say so goes along.
+ */
+export function shipSummary(summary, trial) {
+  const { schema_version, nct_id, content_hash } = summary;
+  return trial && trial.content_hash === content_hash ? summary : { schema_version, nct_id, content_hash };
+}
+
 /** The parts of a trial file the functions above need, so 6,000 of them fit in memory. */
 export function slimTrial(trial) {
   return {

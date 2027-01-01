@@ -43,6 +43,7 @@ import {
   modelLabel,
   plural,
   sexLabel,
+  sponsorInSentence,
 } from "../format";
 import { cityName, fold, milesBetween, type City } from "../geo";
 import { term } from "../glossary";
@@ -236,7 +237,7 @@ function resultItem(hit: Hit, context: ResultContext): HTMLElement {
       trial.status === "NOT_YET_RECRUITING" && trial.start_date
         ? h("p", null, term("start-date", "Planned start"), ` ${plannedStartText(trial.start_date, index.snapshot_date)}`)
         : null,
-      h("p", { class: "quiet found-about" }, about, trial.sponsor ? `${about ? ". " : ""}Run by ${trial.sponsor}` : ""),
+      h("p", { class: "quiet found-about" }, about, trial.sponsor ? `${about ? ". " : ""}Run by ${sponsorInSentence(trial.sponsor)}` : ""),
       filters.view === "clinician" && clinical ? clinicalFacts(trial, clinical.trials[trial.nct_id], filters) : null,
       h(
         "p",

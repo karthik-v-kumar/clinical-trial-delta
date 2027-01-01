@@ -71,6 +71,16 @@ def _public_site(site: dict) -> dict:
     return {k: site.get(k) for k in SITE_KEY_FIELDS}
 
 
+def _settle_unnamed(added: Counter, removed: Counter) -> None:
+    """A site whose name is filled in or withdrawn is the same site, so it is neither added nor removed."""
+    for a in sorted(added):
+        for r in sorted(removed):
+            if a[1:] == r[1:] and "" in (a[0], r[0]):
+                same = min(added[a], removed[r])
+                added[a] -= same
+                removed[r] -= same
+
+
 def _date_of(value: dict | None) -> str | None:
     return (value or {}).get("date")
 
@@ -97,6 +107,8 @@ def _field_changes(old: dict, new: dict) -> list[dict]:
     old_sites = Counter(site_key(s) for s in old.get("sites") or [])
     new_sites = Counter(site_key(s) for s in new.get("sites") or [])
     added, removed = new_sites - old_sites, old_sites - new_sites
+    _settle_unnamed(added, removed)
+    added, removed = +added, +removed
     counts = {"site_count_before": sum(old_sites.values()), "site_count_after": sum(new_sites.values())}
     if added:
         add("site_added", "sites", None, _pick_sites(new.get("sites") or [], added), counts)

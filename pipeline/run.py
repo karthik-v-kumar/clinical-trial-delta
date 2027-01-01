@@ -54,7 +54,7 @@ from .clock import now_iso, today
 from .config import WATCHLIST_PATH, Watchlist, load_watchlist
 from .diff import diff_snapshots
 from .fetch.ctgov import Client, FetchError
-from .normalize import normalize_study
+from .normalize import normalize_study, split_collaborators
 from .snapshot import CollectionState, Snapshot, SnapshotStore
 from .writers import (
     read_events,
@@ -160,9 +160,12 @@ def build_snapshot(
         )
 
     trials: dict[str, dict] = {}
+    left_out: list[str] = []
     for nct, raw in sorted(raw_by_nct.items()):
         try:
             trials[nct] = normalize_study(raw)
+            if split_collaborators(raw["protocolSection"].get("sponsorCollaboratorsModule") or {})[1]:
+                left_out.append(nct)
         except Exception as exc:  # one malformed record must not kill the run
             previous = prev.trials.get(nct) if prev else None
             if previous is not None:
@@ -174,6 +177,8 @@ def build_snapshot(
                 f"  {nct}: could not normalize ({type(exc).__name__}: {exc}); "
                 f"{'kept previous record' if previous is not None else 'skipped'}"
             )
+    if left_out:  # trial numbers only: this log is public
+        log(f"  collaborators left out because their names could be a person's: {', '.join(left_out)}")
     for nct in sorted(carried - trials.keys()):
         previous = prev.trials.get(nct) if prev else None
         if previous is not None:

@@ -51,7 +51,8 @@ For clinical professionals (`/clinicians`):
   posted in the last 90), filterable by area, country, sign and sponsor type.
 - The site lists institutions, never investigators: investigator names and
   contact details are not fetched, and every trial links to its
-  ClinicalTrials.gov record for those.
+  ClinicalTrials.gov record for those. Where the registered sponsor is a person,
+  the site shows "An investigator at" and the institution.
 
 **Status:** milestones M1 (data pipeline), M2 (site) and M3 (AI summaries and
 evals) are built. See [BUILD_BRIEF.md](BUILD_BRIEF.md) for the full spec and
@@ -70,7 +71,9 @@ watchlist.json ──► fetch ──► normalize ──► snapshot ──► 
   must add up to the API's own `totalCount`.
 - **Normalize:** turns each study into a deterministic record. Site contacts,
   investigator names, phone numbers and e-mails are never requested from the
-  API at all.
+  API. The registry lets a person be a trial's sponsor or collaborator, so a
+  sponsor's name is replaced by where they work, and a collaborator's is left
+  out, before anything is saved.
 - **Snapshot:** `data/snapshots/YYYY-MM-DD.json` is written once a day and
   never overwritten. It points to content-addressed records in
   `data/snapshots/records/`, so an unchanged trial is stored only once. The
@@ -108,7 +111,9 @@ registry record; verify on ClinicalTrials.gov".
 - **When it runs:** only for trials whose record is new or changed since its
   summary was written, or whose prompt changed, within a daily request budget
   (default 100), open and running trials first. If the provider's daily quota
-  runs out mid-run, the run stops cleanly and the next day carries on.
+  runs out mid-run, the run stops cleanly and the next day carries on. Until a
+  changed trial's summary is rewritten, the old one is hidden and its text is not
+  sent to the site.
 - **Checks before publishing:** the summary's phase, sponsor, enrollment and
   status must match the record exactly, any phase or head count in the prose must
   agree, and any NCT number cited must exist. Failures are not published; they

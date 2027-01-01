@@ -25,7 +25,7 @@ import {
   plural,
   registryText,
   sexLabel,
-  sponsorClassLabel,
+  sponsorKind,
   statusLabel,
   whoMaskedLabel,
 } from "../format";
@@ -460,6 +460,7 @@ function sitesSection(trial: Trial, accent: string | undefined): HTMLElement {
 function recordSection(trial: Trial, meta: Meta, since: string, tone: Tone): HTMLElement {
   const fact = (name: Child, ...value: Child[]) => h("div", null, h("dt", null, name), h("dd", null, ...value));
   const sponsor = trial.lead_sponsor;
+  const kind = sponsorKind(sponsor?.class);
   return band(
     tone,
     { id: "record", class: "trial-record" },
@@ -468,7 +469,7 @@ function recordSection(trial: Trial, meta: Meta, since: string, tone: Tone): HTM
       "dl",
       { class: "record-facts" },
       trial.official_title && trial.official_title !== trial.brief_title ? fact("Full title", trial.official_title) : null,
-      fact(term("sponsor"), sponsor?.name ?? "Not listed", sponsor?.class ? h("span", { class: "quiet" }, `, ${sponsorClassLabel(sponsor.class).toLowerCase()}`) : null),
+      fact(term("sponsor"), sponsor?.name ?? "Not listed", kind ? h("span", { class: "quiet" }, `, ${kind}`) : null),
       trial.collaborators.length ? fact(term("collaborator", trial.collaborators.length > 1 ? "Collaborators" : "Collaborator"), trial.collaborators.join("; ")) : null,
       trial.acronym ? fact("Short name", trial.acronym) : null,
       fact("In the registry", `First posted ${formatDate(trial.first_posted)}, last updated ${formatDate(trial.last_update_posted)}`),
