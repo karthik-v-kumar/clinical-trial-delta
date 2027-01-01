@@ -52,7 +52,9 @@ For clinical professionals (`/clinicians`):
 - The site lists institutions, never investigators: investigator names and
   contact details are not fetched, and every trial links to its
   ClinicalTrials.gov record for those. Where the registered sponsor is a person,
-  the site shows "An investigator at" and the institution.
+  the site shows "An investigator at" and the institution. One exception: a study
+  site registered only under a doctor's name, usually a small practice, keeps it,
+  because that is where a patient would go.
 
 **Status:** milestones M1 (data pipeline), M2 (site) and M3 (AI summaries and
 evals) are built. See [BUILD_BRIEF.md](BUILD_BRIEF.md) for the full spec and
